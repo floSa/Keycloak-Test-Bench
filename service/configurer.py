@@ -55,7 +55,8 @@ def compte_definitif():
 def main():
     a = compte_definitif()
     if DOMAINE not in [r["realm"] for r in a.get("").json()]:
-        manque(f"domaine {DOMAINE}", lambda: a.post("", json={"realm": DOMAINE, "enabled": True}))
+        manque(f"domaine {DOMAINE}", lambda: a.post("", json={
+            "realm": DOMAINE, "enabled": True, "bruteForceProtected": True}))
         if VERIFIER:
             return
         a = Admin()  # les droits sur un domaine neuf n'entrent que dans un nouveau jeton

@@ -12,6 +12,9 @@ service/compose.sh exec -T postgres pg_dump -U keycloak -Fc keycloak > "$T/base.
 service/compose.sh exec -T postgres pg_restore -l < "$T/base.dump" | grep 'TABLE DATA public user_entity' >/dev/null \
   || { echo "ÉCHEC : la copie de la base est illisible ou vide" >&2; exit 1; }
 cp donnees/$SOLUTION/.env "$T/env"
-echo "$VERSION" > "$T/version"
+# version qui a mis la base en forme, lue dans la base elle-même
+service/compose.sh exec -T postgres psql -U keycloak -d keycloak -Atc \
+  'SELECT version FROM migration_model ORDER BY update_time DESC LIMIT 1' > "$T/version"
+[ -s "$T/version" ] || { echo "ÉCHEC : version de la base illisible" >&2; exit 1; }
 tar -czf "$A" -C "$T" base.dump env version
 echo "$A ($(du -h "$A" | cut -f1))"

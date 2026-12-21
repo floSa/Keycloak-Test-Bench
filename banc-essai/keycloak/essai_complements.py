@@ -133,4 +133,17 @@ finally:
     a = Admin()
     a.request("DELETE", chemin, json=[role])
     a.put(f"{DOMAINE}/clients/{interface['id']}", json=interface)
+
+j("\n## 6. Jeton volé présenté à l'API de compte de Keycloak")
+vole = jeton("camille", secret=secret)["access_token"]
+r = httpx.get(f"{URL}/realms/{DOMAINE}/account/", headers={"Authorization": f"Bearer {vole}", "Accept": "application/json"})
+lu = r.json() if r.status_code == 200 else {}
+j(f"lecture du profil : HTTP {r.status_code}, champs {sorted(lu)}")
+r = httpx.post(f"{URL}/realms/{DOMAINE}/account/", json={**lu, "lastName": "Volée"},
+               headers={"Authorization": f"Bearer {vole}", "Accept": "application/json"})
+nouveau = Admin().compte("camille")["lastName"]
+j(f"modification du nom : HTTP {r.status_code}, nom en base = {nouveau}")
+c = Admin().compte("camille")
+Admin().put(f"{DOMAINE}/users/{c['id']}", json={**c, "lastName": "Martin"})
+j.verifier("un jeton destiné à l'API de l'atelier ouvre aussi le compte Keycloak de la personne", nouveau == "Volée")
 j.fin()

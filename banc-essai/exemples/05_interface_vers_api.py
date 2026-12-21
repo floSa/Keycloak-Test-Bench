@@ -21,5 +21,7 @@ if question := st.chat_input("Poser une question sur le stock"):
     elif reponse.status_code == 401:
         st.warning("L'API refuse ce jeton : se connecter à nouveau.")
         st.button("Se reconnecter", on_click=st.login)
-    else:
+    elif reponse.status_code == 403:
         st.error("Ce compte n'a pas le droit d'interroger l'assistant.")
+    else:
+        st.error(f"L'assistant est indisponible (code {reponse.status_code}).")

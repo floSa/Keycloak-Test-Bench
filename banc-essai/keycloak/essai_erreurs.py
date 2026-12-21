@@ -87,12 +87,12 @@ try:
     n = contenu(jeton("noah", secret=secret)["access_token"])
     j(f"jeton de Noah : realm_access={n['realm_access']['roles']}")
     j(f"                resource_access={n['resource_access']}")
-    au_sommet = n.get("roles", [])
+    au_sommet = contenu(jeton("camille", secret=secret)["access_token"]).get("roles", [])
     partout = n["realm_access"]["roles"] + [r for x in n["resource_access"].values() for r in x["roles"]]
-    j(f"lire jeton['roles'] : {au_sommet} → même Camille serait refusée")
+    j(f"lire jeton['roles'] : {au_sommet} chez Camille, qui serait refusée")
     j(f"rassembler tous les rôles : Noah {'ACCEPTÉ' if 'utilisateur-assistant' in partout else 'refusé'}, avec un rôle du forum")
     j(f"lire realm_access.roles : Noah {'ACCEPTÉ' if 'utilisateur-assistant' in n['realm_access']['roles'] else 'refusé'}")
-    j.verifier("seule la lecture au bon endroit refuse Noah",
+    j.verifier("seule la lecture au bon endroit refuse Noah sans refuser Camille", not au_sommet and
                "utilisateur-assistant" in partout and "utilisateur-assistant" not in n["realm_access"]["roles"])
 finally:
     a.delete(f"{d}/clients/{forum['id']}")
