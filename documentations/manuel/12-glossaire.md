@@ -24,6 +24,7 @@
 | Jeton | texte signé qui dit qui se présente, pour quelle application et jusqu'à quand | 01 |
 | JWT | format du jeton : trois morceaux séparés par des points | 05 |
 | « Mapper » | réglage qui écrit une information dans le jeton | 05 |
+| LDAP | façon commune d'interroger un annuaire, la liste centrale des employés | 10 |
 | MCP | façon commune de donner des outils à un agent | 07 |
 | Mode développement (`start-dev`) | démarrage sans réglage ni protection, pour essayer | 08 |
 | OAuth 2.0 | règles publiques pour obtenir et présenter un jeton | 01 |
@@ -31,6 +32,7 @@
 | PKCE | code fabriqué à chaque connexion ; il protège un client sans secret | 07 |
 | Portée (« scope ») | ce qu'une application demande le droit de faire | 05 |
 | Rôle | droit donné à une personne ou à un programme | 01 |
+| SAML | règle de connexion plus ancienne qu'OpenID Connect, encore demandée par des logiciels d'entreprise | 10 |
 | Session | période pendant laquelle Keycloak se souvient d'une personne | 09 |
 
 ---

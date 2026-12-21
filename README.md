@@ -35,7 +35,7 @@ service/installer.sh
 
 Ouvrir ensuite `http://127.0.0.1:18480/admin/`. L'adresse n'est accessible que depuis la machine. Arrêt et redémarrage : `service/arreter.sh`, `service/demarrer.sh`.
 
-Pour créer d'un coup le domaine, les comptes et les applications du manuel :
+Pour créer d'un coup le domaine, les comptes et les applications du manuel, **sans** suivre les chapitres 03 à 07 :
 
 ```bash
 uv run python service/configurer.py

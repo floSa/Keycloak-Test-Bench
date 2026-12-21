@@ -122,6 +122,8 @@ jeton obtenu, valable 300 secondes
 
 Avec un mauvais secret, Keycloak ne donne aucun jeton : il répond 401, « Invalid client or Invalid client credentials ».
 
+Arrêter l'API avec Ctrl+C.
+
 ## Bonnes habitudes
 
 - Un client par programme. Si un secret fuit, un seul programme est à couper.

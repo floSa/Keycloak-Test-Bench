@@ -63,7 +63,7 @@ Pour choisir le domaine : menu « Manage realms », puis `atelier-velo`. Cliquer
 
 | N° | Élément | Rôle |
 |---|---|---|
-| 1 | « Clients » | applications du domaine ; les six premières appartiennent à Keycloak |
+| 1 | « Clients » | applications du domaine ; les six présentes au départ appartiennent à Keycloak |
 | 2 | « Create client » | ouvre l'assistant en trois pages |
 
 *Résultat* : la page « General settings » s'affiche.
@@ -127,7 +127,7 @@ Cliquer sur l'icône de copie.
 | 1 | « Credentials » | secret de l'application |
 | 2 | icône de copie | copie le secret sans l'afficher |
 
-*Résultat* : le secret est dans le presse-papiers.
+*Résultat* : le secret est dans le presse-papiers. Il servira plus bas ; le même bouton permet de le recopier.
 
 ## Régler Streamlit
 
@@ -148,7 +148,7 @@ openssl rand -hex 32
 
 **Étape 2. Remplir le fichier**
 *Où* : éditeur de texte, fichier `banc-essai/exemples/.streamlit/secrets.toml`.  
-Remplacer les deux valeurs « à-remplacer » : `cookie_secret` par la suite au hasard, `client_secret` par le secret copié dans Keycloak.
+Remplacer les deux valeurs « à-remplacer » : `cookie_secret` par la suite au hasard, `client_secret` par le secret, à recopier dans Keycloak.
 
 ```toml
 [auth]
@@ -166,7 +166,7 @@ expose_tokens = ["access"]
 
 ## Les lignes ajoutées
 
-Sept lignes de `02_interface_protegee.py` séparent la page ouverte de la page protégée :
+Six lignes de `02_interface_protegee.py` séparent la page ouverte de la page protégée :
 
 ```python
 if not st.user.is_logged_in:
@@ -228,7 +228,7 @@ uv run streamlit run 02_interface_protegee.py --server.address 127.0.0.1 --serve
 
 ## Ce que ce chapitre ne protège pas encore
 
-Noah peut entrer aussi. La page demande « avoir un compte », pas « avoir le droit ». Le chapitre 05 ajoute le contrôle du rôle, au bon endroit : dans l'API.
+Arrêter la page avec Ctrl+C. Noah pourrait y entrer aussi. La page demande « avoir un compte », pas « avoir le droit ». Le chapitre 05 ajoute le contrôle du rôle, au bon endroit : dans l'API.
 
 ---
 

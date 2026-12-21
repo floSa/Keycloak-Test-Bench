@@ -28,5 +28,5 @@ HTTPS et serveur placé devant Keycloak, double vérification, annuaire, autre f
 | Contrôle | Résultat |
 |---|---|
 | `verifier_docs.py` | 0 point |
-| relecture par un lecteur neuf | RELECTURE |
+| relecture par un lecteur neuf | 28 remarques, toutes traitées |
 | secrets dans les fichiers suivis par git | aucun |

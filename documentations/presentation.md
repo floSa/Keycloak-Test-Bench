@@ -8,7 +8,7 @@ Keycloak tient les comptes à part. Une personne s'y connecte une fois ; il reme
 
 | Morceau | Sans protection | Avec Keycloak |
 |---|---|---|
-| page Streamlit | ouverte à tous | connexion exigée, 7 lignes |
+| page Streamlit | ouverte à tous | connexion exigée, 6 lignes |
 | API de l'agent | répond au premier venu | 401 sans jeton, 403 sans le bon rôle |
 | programme de nuit | emprunterait un compte humain | a sa propre identité |
 | serveur d'outils MCP | tout agent peut modifier le stock | lecture et modification séparées, selon la personne |

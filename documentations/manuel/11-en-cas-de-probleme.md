@@ -13,7 +13,7 @@ Deux réflexes répondent à la plupart des questions :
 - **lire le jeton** : ses champs disent presque toujours pourquoi il est refusé ;
 - **lire le journal de Keycloak** : `service/compose.sh logs --tail 50 keycloak`.
 
-Pour voir ce que contiendrait le jeton d'une personne, sans rien installer : console, menu « Clients », `interface-atelier`, onglet « Client scopes », puis « Evaluate ». Ne pas coller un vrai jeton dans un site en ligne : pendant sa durée de vie, il ouvre l'accès.
+Pour voir ce que contiendrait le jeton d'une personne, sans rien installer : console, menu « Clients », `interface-atelier`, onglet « Client scopes », puis « Evaluate ». Choisir la personne dans « Users », puis cliquer à droite sur « Generated access token ». Ne pas coller un vrai jeton dans un site en ligne : pendant sa durée de vie, il ouvre l'accès.
 
 ## Connexion
 
@@ -49,6 +49,7 @@ Pour voir ce que contiendrait le jeton d'une personne, sans rien installer : con
 
 | Signe | Cause probable | Remède |
 |---|---|---|
+| port 18501, 18502 ou 18503 déjà utilisé | un exemple précédent tourne encore | l'arrêter avec Ctrl+C dans son terminal |
 | le conteneur s'arrête aussitôt : « Key material not provided to setup HTTPS » | mode `start` sans certificat et sans `KC_HTTP_ENABLED` | comparer avec `service/compose.yml` |
 | un élément manque dans une liste de la console | dix lignes par page | utiliser la recherche |
 | la console affiche l'ancien domaine | adresse changée à la main | recharger la page |

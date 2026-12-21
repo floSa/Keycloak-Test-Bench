@@ -141,7 +141,7 @@ Cliquer sur « Create realm ».
 
 **Étape 1. Créer le rôle**
 *Où* : menu « Realm roles », bouton « Create role ».  
-Vérifier d'abord le domaine affiché. Écrire `utilisateur-assistant` et la description, puis cliquer sur « Save ».
+Vérifier d'abord le domaine affiché. Écrire `utilisateur-assistant`, puis « Peut interroger l'assistant de l'atelier » comme description, puis cliquer sur « Save ».
 
 ![création du rôle](../img/03-premiers-pas/09-nouveau-role.png)
 *Écran : création du rôle.*

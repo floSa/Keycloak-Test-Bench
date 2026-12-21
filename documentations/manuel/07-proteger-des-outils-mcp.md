@@ -35,9 +35,10 @@ uv run python 07_outils_ouverts.py
 
 **Étape 2. Demander la liste des outils sans jeton**
 *Où* : second terminal.  
+Le script envoie une seule demande avec `curl`, sans jeton, et affiche la réponse complète.
 
 ```bash
-curl -s http://127.0.0.1:18503/mcp -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' -d '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}'
+./10_demander_outils.sh
 ```
 
 *Résultat* : les deux outils sont décrits à un inconnu, y compris `modifier_stock`. Arrêter le serveur avec Ctrl+C.
@@ -54,7 +55,7 @@ Nommer le rôle `gestionnaire-stock`. Ne l'attribuer à personne pour l'instant.
 
 **Étape 2. Créer la portée de lecture**
 *Où* : menu « Client scopes », bouton « Create client scope ».  
-Écrire `outils:lire`, **activer** « Include in token scope », puis cliquer sur « Save ».
+Écrire `outils:lire`, **activer** « Include in token scope », puis cliquer sur « Save ». La description est facultative.
 
 ![création de la portée de lecture](../img/07-proteger-des-outils-mcp/01-portee.png)
 *Écran : création de la portée de lecture.*
@@ -183,10 +184,9 @@ uv run python 08_outils_proteges.py
 
 **Étape 2. Refaire la demande sans jeton**
 *Où* : second terminal.  
-L'option `-i` affiche aussi les en-têtes de la réponse.
 
 ```bash
-curl -si http://127.0.0.1:18503/mcp -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' -d '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}'
+./10_demander_outils.sh
 ```
 
 *Résultat* : le code est 401, et la réponse donne l'adresse de la fiche :
@@ -197,10 +197,12 @@ www-authenticate: Bearer resource_metadata="http://127.0.0.1:18503/.well-known/o
 
 **Étape 3. Lancer le client en Camille**
 *Où* : second terminal.  
-Le navigateur s'ouvre sur Keycloak. Entrer avec `camille`. S'il est déjà connecté sous un autre nom, copier l'adresse affichée dans une fenêtre privée. Une page de texte annonce la fin : elle peut être fermée.
+Le programme affiche une adresse et attend. L'ouvrir dans une fenêtre de navigation privée **neuve**, puis entrer avec `camille`. Une page de texte annonce la fin : fermer toute la fenêtre privée.
+
+Sans `BROWSER=true`, le programme ouvrirait lui-même le navigateur habituel. Keycloak y reconnaîtrait la dernière personne connectée, et l'essai porterait sur le mauvais compte.
 
 ```bash
-uv run python 09_client_outils.py
+BROWSER=true uv run python 09_client_outils.py
 ```
 
 *Résultat* : Camille lit, mais ne modifie pas :
@@ -212,7 +214,7 @@ modifier_stock → REFUSÉ : Error executing tool modifier_stock: permission « 
 
 **Étape 4. Donner le second rôle à Camille**
 *Où* : console, menu « Users », `camille`, onglet « Role mapping ».  
-Attribuer `gestionnaire-stock`, puis relancer le client.
+Attribuer `gestionnaire-stock`, puis relancer le client, dans une nouvelle fenêtre privée.
 
 *Résultat* : la modification passe :
 
@@ -222,7 +224,7 @@ modifier_stock → pneu : 11 en stock
 ```
 
 **Étape 5. Essayer en Noah**
-*Où* : second terminal, connexion dans une fenêtre privée.  
+*Où* : second terminal, connexion dans une nouvelle fenêtre privée.  
 Relancer le client et entrer avec `noah`.
 
 *Résultat* : aucun outil n'est atteint :
@@ -241,6 +243,8 @@ Le message est trompeur. Le jeton n'est pas expiré : Keycloak n'a pas donné le
 | Camille, une portée | lit, ne modifie pas |
 | Camille, deux portées | lit et modifie |
 
+Arrêter le serveur d'outils avec Ctrl+C.
+
 ## Ce que Keycloak ne couvre pas entièrement
 
 Keycloak 26.8.4 annonce lui-même la spécification du 28 juillet 2026 comme prise en charge **à titre expérimental** ; seule celle du 26 mars 2025 est dite « Supported » ([guide officiel](https://www.keycloak.org/securing-apps/mcp-authz-server)).
@@ -249,7 +253,7 @@ Keycloak 26.8.4 annonce lui-même la spécification du 28 juillet 2026 comme pri
 |---|---|---|
 | fiche publique du serveur d'autorisation | oui | rien à faire |
 | PKCE avec S256 | oui | à exiger dans chaque client sans secret |
-| émetteur rendu avec le code de connexion | oui | rien à faire |
+| le serveur d'autorisation rappelle son adresse en renvoyant le code, pour que le client sache qui répond | oui | rien à faire |
 | le client indique le serveur visé (`resource`) ; le jeton est limité à ce serveur | **paramètre ignoré** | le destinataire s'écrit avec une portée, comme ci-dessus |
 | client reconnu par un document publié à son adresse (CIMD, conseillé) | **non** | chaque client se déclare à la main |
 | inscription automatique des clients (facultative, en voie d'abandon) | présente, fermée aux inconnus | à laisser fermée |

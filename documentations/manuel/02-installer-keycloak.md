@@ -21,6 +21,7 @@ Il faut :
 
 - Docker, avec sa commande `docker compose` ;
 - [uv](https://docs.astral.sh/uv/), qui lance les programmes Python des chapitres suivants ;
+- `curl` et `openssl`, présents sur la plupart des systèmes Linux ;
 - 3 Go de mémoire libre.
 
 ## Installer
@@ -71,9 +72,9 @@ uv sync
 
 Après un redémarrage, Keycloak répond en 10 secondes environ.
 
-## Aller plus vite
+## Aller plus vite, sans apprendre
 
-Les chapitres 03 à 07 se font à la souris, pour comprendre. Une commande crée tout d'un coup : compte d'administration, domaine, rôles, comptes, applications, et les fichiers de secrets des exemples.
+**À ne pas lancer avant les chapitres 03 à 07** : ils créent les mêmes éléments à la souris, et les refus qu'ils montrent n'apparaîtraient plus. Pour réinstaller plus tard, une commande crée tout d'un coup : compte d'administration, domaine, rôles, comptes, applications, et les fichiers de secrets des exemples.
 
 ```bash
 uv run python service/configurer.py
@@ -87,7 +88,7 @@ uv run python service/configurer.py --verifier
 
 ## Ce que l'installation a de particulier
 
-- Keycloak tourne en **mode production** (`start`), avec une vraie base. Le mode développement (`start-dev`), celui de la plupart des tutoriels, est montré du doigt au chapitre 08.
+- Keycloak tourne en **mode production** (`start`), avec une vraie base. Le mode développement (`start-dev`), celui de la plupart des tutoriels, a des dangers, montrés au chapitre 08.
 - La connexion se fait en HTTP, sans chiffrement. C'est acceptable ici seulement parce que l'adresse ne sort pas de l'ordinateur. Sur un réseau, HTTPS est indispensable : chapitre 09.
 
 ---

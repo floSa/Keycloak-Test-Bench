@@ -15,7 +15,7 @@ navigateur ──> page Streamlit ──(jeton de Camille)──> API ──> ag
                        donne les jetons, publie les clés qui les vérifient
 ```
 
-Le jeton est un texte signé, au format **JWT**. Voici l'essentiel de celui de Camille :
+Le jeton est un texte signé, au format **JWT**. Voici l'essentiel de celui de Camille, une fois ce chapitre terminé :
 
 ```text
 iss                : http://127.0.0.1:18480/realms/atelier-velo   qui l'a émis
@@ -63,7 +63,7 @@ Arrêter l'API avec Ctrl+C.
 
 ## Les lignes ajoutées
 
-Tout est dans `04_api_protegee.py`. D'abord, **qui** se présente :
+Tout est dans `04_api_protegee.py`, cité ici sans ses commentaires. D'abord, **qui** se présente :
 
 ```python
 EMETTEUR = "http://127.0.0.1:18480/realms/atelier-velo"
@@ -129,9 +129,10 @@ uv run uvicorn 04_api_protegee:app --port 18502
 
 **Étape 2. Refaire la même demande**
 *Où* : second terminal.  
+L'option `-i` affiche aussi le code de la réponse.
 
 ```bash
-curl -s http://127.0.0.1:18502/question -H 'Content-Type: application/json' -d '{"question": "Combien de pneus ?"}'
+curl -si http://127.0.0.1:18502/question -H 'Content-Type: application/json' -d '{"question": "Combien de pneus ?"}'
 ```
 
 *Résultat* : la demande est refusée, avec le code 401. Un jeton inventé est refusé de la même façon.
@@ -167,7 +168,7 @@ Une **portée** (« client scope » à l'écran) est un paquet d'informations qu
 
 **Étape 1. Créer la portée**
 *Où* : console d'administration, domaine `atelier-velo`, menu « Client scopes », bouton « Create client scope ».  
-Écrire `api-assistant`, puis cliquer sur « Save ».
+Écrire `api-assistant`, puis cliquer sur « Save ». La description est facultative.
 
 ![création de la portée](../img/05-proteger-une-api/02-nouvelle-portee.png)
 *Écran : création de la portée.*
@@ -262,6 +263,8 @@ Se déconnecter, se reconnecter en Noah, poser la même question.
 | jeton modifié | 401, « Signature verification failed » |
 | Noah, sans le rôle | 403, « rôle « utilisateur-assistant » exigé » |
 | Camille, avec le rôle | 200, « pneu : 12 en stock » |
+
+Arrêter la page et l'API avec Ctrl+C, chacune dans son terminal.
 
 ---
 

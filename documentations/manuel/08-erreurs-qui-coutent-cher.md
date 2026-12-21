@@ -8,7 +8,7 @@
 
 Ces erreurs ont un point commun : **tout semble marcher**. Camille entre, la démonstration est réussie. Le défaut ne se voit que du côté de la personne qui ne devrait pas entrer.
 
-Un seul programme rejoue les sept erreurs et leurs corrections. Il retire ensuite ce qu'il a créé :
+Un programme rejoue les sept erreurs et leurs corrections, dans un ordre un peu différent, puis retire ce qu'il a créé. Il dure 2 à 3 minutes et se lance depuis le dossier `Keycloak-Test-Bench` (`cd ../..` depuis les exemples) :
 
 ```bash
 uv run python banc-essai/keycloak/essai_erreurs.py
@@ -38,7 +38,21 @@ Sans cette ligne, chaque application du domaine peut agir partout au nom de ses 
 
 L'autre moitié du problème touche les utilisateurs. Le jeton de Keycloak dure 5 minutes. Le cookie de Streamlit dure 30 jours, et Streamlit ne renouvelle pas le jeton. Après une pause, la page affiche donc encore « Connecté », mais l'API refuse.
 
-**Étape 1. Voir un jeton expiré**
+**Étape 1. Relancer la page et l'API**
+*Où* : deux terminaux, dossier `banc-essai/exemples`, puis navigateur à l'adresse `http://127.0.0.1:18501`.  
+Une commande par terminal. Se connecter ensuite en Camille.
+
+```bash
+uv run uvicorn 04_api_protegee:app --port 18502
+```
+
+```bash
+uv run streamlit run 05_interface_vers_api.py --server.address 127.0.0.1 --server.port 18501
+```
+
+*Résultat* : la page affiche « Connecté : Camille Martin ».
+
+**Étape 2. Voir un jeton expiré**
 *Où* : page Streamlit du chapitre 05, plus de 5 minutes après la connexion.  
 Poser une question, lire le refus, puis cliquer sur « Se reconnecter ».
 
@@ -59,7 +73,7 @@ Poser une question, lire le refus, puis cliquer sur « Se reconnecter ».
 
 **Étape 1. Désactiver un compte**
 *Où* : console, menu « Users », `camille`, interrupteur « Enabled » en haut.  
-Couper l'interrupteur pendant que Camille est connectée à la page.
+Se reconnecter d'abord en Camille sur la page, pour avoir un jeton neuf. Puis couper l'interrupteur et confirmer.
 
 ![compte de Camille désactivé](../img/08-erreurs-qui-coutent-cher/03-desactiver.png)
 *Écran : compte de Camille désactivé.*
@@ -71,7 +85,7 @@ Couper l'interrupteur pendant que Camille est connectée à la page.
 *Résultat* : le compte est désactivé.
 
 **Étape 2. Reposer une question en Camille**
-*Où* : page Streamlit restée ouverte.  
+*Où* : page Streamlit restée ouverte, moins de 5 minutes après la connexion.  
 
 ![Camille désactivée, mais servie](../img/08-erreurs-qui-coutent-cher/04-toujours-connectee.png)
 *Écran : Camille désactivée, mais servie.*
@@ -93,7 +107,7 @@ La page protégée du chapitre 04 est moins bien lotie : elle appelle l'agent di
 
 **Étape 1. Provoquer le refus**
 *Où* : fichier `.streamlit/secrets.toml`, ligne `redirect_uri`.  
-Écrire `localhost` à la place de `127.0.0.1`, relancer la page, cliquer sur « Se connecter ». Remettre ensuite la bonne valeur.
+Se déconnecter de la page. Écrire `localhost` à la place de `127.0.0.1`, relancer la page, cliquer sur « Se connecter ». Remettre ensuite la bonne valeur et relancer la page.
 Pour Keycloak, `localhost` et `127.0.0.1` sont deux adresses différentes. La comparaison se fait à la lettre près : port, barre finale, `http` ou `https`.
 
 ![adresse de retour refusée](../img/08-erreurs-qui-coutent-cher/01-adresse-de-retour.png)
@@ -130,9 +144,9 @@ L'essai crée dans le forum un rôle qui porte le même nom, `utilisateur-assist
 
 ## 6. Le compte administrateur facile
 
-Beaucoup d'exemples démarrent Keycloak avec `admin` et `admin`. Sur une instance à part, un programme qui essaie quatre mots de passe courants trouve en 1,4 seconde. Il lit ensuite tous les comptes.
+Beaucoup d'exemples démarrent Keycloak avec `admin` et `admin`. Sur une instance à part, un programme qui essaie quatre mots de passe courants trouve en une seconde environ. Il lit ensuite tous les comptes.
 
-Autre surprise : dans un domaine neuf, **rien ne freine les essais**. Cinquante mauvais mots de passe passent en 2,3 secondes, et le bon est accepté juste après.
+Autre surprise : dans un domaine neuf, **rien ne freine les essais**. Cinquante mauvais mots de passe passent en 2 secondes environ, et le bon est accepté juste après.
 
 **Étape 1. Activer la protection**
 *Où* : console, domaine `atelier-velo`, menu « Realm settings », onglet « Security defenses », puis « Brute force detection ».  
@@ -159,7 +173,7 @@ Choisir « Lockout temporarily », puis cliquer sur « Save ». À faire dans ch
 | Essai | `start-dev` | `start`, réglé comme ici |
 |---|---|---|
 | visiteur qui prétend venir de `pirate.example` | la fiche du domaine annonce `http://pirate.example/...` comme émetteur | l'adresse reste celle qui a été fixée |
-| conteneur supprimé puis recréé, sans volume | **domaines et comptes disparus** | tout est dans PostgreSQL |
+| conteneur supprimé puis recréé, sans volume (l'espace où Docker garde les données) | **domaines et comptes disparus** | tout est dans PostgreSQL |
 | aucun certificat HTTPS | démarre sans rien dire | refuse de démarrer tant que le HTTP n'est pas demandé explicitement |
 
 Le mode ne prévient pas non plus d'un danger simple. Ouvert en HTTP sous un nom de réseau, au lieu de `127.0.0.1`, Keycloak a accepté la connexion sans rien signaler ; le mot de passe est parti en clair.

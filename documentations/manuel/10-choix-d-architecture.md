@@ -18,7 +18,7 @@
 - Il y a des programmes sans utilisateur et des serveurs d'outils MCP, pas seulement des pages.
 - Les droits varient selon les personnes.
 - Les données d'identité doivent rester chez soi.
-- Il faut SAML, un annuaire LDAP ou des connexions par d'autres fournisseurs, sans version payante.
+- Il faut SAML (l'ancienne règle de connexion des logiciels d'entreprise), un annuaire LDAP (la liste centrale des employés) ou des connexions par d'autres fournisseurs, sans version payante.
 - Une personne peut consacrer du temps aux mises à jour.
 
 ## Ce qui ferait changer d'avis
@@ -67,7 +67,7 @@ Une règle de la spécification MCP mérite d'être connue : un serveur d'outils
 |---|---|
 | licence | 0 |
 | mémoire | 1 à 2 Go |
-| lignes dans une page Streamlit | 7, et un fichier de réglages |
+| lignes dans une page Streamlit | 6, et un fichier de réglages |
 | lignes dans une API | environ 25, une fois pour toutes |
 | réglages dans la console, par API | une portée, un destinataire |
 | entretien | lire les notes de version, mettre à jour, tester une restauration |
