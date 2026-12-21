@@ -1,0 +1,20 @@
+# essai-https, 2026-12-24 22:56
+
+## Adresse du public
+certificat accepté ; émetteur : https://localhost:18443/realms/atelier-velo ; page de connexion : https://localhost:18443/realms/atelier-velo/protocol/openid-connect/auth
+  conforme : tout est en HTTPS, même avec des en-têtes forgés par le visiteur
+chemins réservés : {'/admin/': 403, '/admin/master/console/': 403, '/realms/master': 403, '/metrics': 403, '/health': 403, '/%61dmin/': 403, '/realms/../admin/': 403, '//admin/': 403}
+  conforme : console et domaine master fermés au public
+  conforme : domaine des applications ouvert
+même adresse en HTTP : 400
+  conforme : rien n'est servi sans chiffrement
+
+## Connexion
+jeton de Camille : iss=https://localhost:18443/realms/atelier-velo
+  conforme : connexion complète et jeton vérifié avec l'adresse HTTPS
+
+## Administration
+console par l'adresse interne : HTTP 200
+  conforme : console ouverte par l'adresse interne seulement
+
+6 vérification(s) conformes sur 6

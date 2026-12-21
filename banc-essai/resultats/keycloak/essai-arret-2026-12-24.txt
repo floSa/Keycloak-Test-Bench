@@ -1,0 +1,5 @@
+# essai-arret, 2026-12-24 22:50
+Keycloak arrêté 90 s après le téléchargement des clés ; premier refus : HTTP 503, 303 s après ce téléchargement, jeton émis depuis 213 s (validité 300 s)
+  conforme : l'API cesse de répondre avant la fin du jeton, quand ses clés gardées en mémoire ont 5 minutes
+
+1 vérification(s) conformes sur 1
