@@ -99,7 +99,8 @@ def main():
     for nom, (reglages, toujours, sur_demande) in CLIENTS.items():
         if not a.client(nom):
             manque(f"client {nom}", lambda: a.post(f"{d}/clients", json={
-                "clientId": nom, "protocol": "openid-connect", "directAccessGrantsEnabled": False, **reglages}))
+                "clientId": nom, "protocol": "openid-connect", "publicClient": False,  # sans cette précision, pas de secret
+                "directAccessGrantsEnabled": False, **reglages}))
         c = a.client(nom)
         for genre, noms in (("default", toujours), ("optional", sur_demande)):
             for p in noms if c else []:
