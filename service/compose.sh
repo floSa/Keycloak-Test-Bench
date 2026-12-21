@@ -4,4 +4,4 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 set -a; . banc-essai/communs/banc.env; set +a
-exec docker compose --env-file "donnees/${SOLUTION}/.env" -f service/compose.yml "$@"
+exec docker compose --progress quiet --env-file "donnees/${SOLUTION}/.env" -f service/compose.yml "$@"

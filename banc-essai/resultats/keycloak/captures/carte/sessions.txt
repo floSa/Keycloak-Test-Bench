@@ -1,0 +1,4 @@
+http://127.0.0.1:18480/admin/master/console/#/atelier-velo/sessions
+onglets : 
+boutons : Action | All session types | Refresh | 1 - 10
+champs : 

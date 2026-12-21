@@ -1,0 +1,4 @@
+http://127.0.0.1:18480/admin/master/console/#/atelier-velo/users/de975547-b431-4675-8fad-3158d63a4864/settings
+onglets : Details | Credentials | Role mapping | Groups | Consents | Identity provider links | Sessions | Events | Workflows
+boutons : Action | Save | Revert
+champs : Enabled | ID * | Created at * | Required user actions | Email verified | Off | Username * | Email | First name | Last name | Temporarily locked

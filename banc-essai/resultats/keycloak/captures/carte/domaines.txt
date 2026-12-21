@@ -1,0 +1,4 @@
+http://127.0.0.1:18480/admin/master/console/#/master/realms
+onglets : 
+boutons : Create realm | Refresh | 1 - 2
+champs : 

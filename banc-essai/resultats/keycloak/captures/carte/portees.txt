@@ -1,0 +1,4 @@
+http://127.0.0.1:18480/admin/master/console/#/atelier-velo/client-scopes
+onglets : 
+boutons : Name | Change type to | Refresh | 1 - 10 | Default | Optional | None
+champs : 

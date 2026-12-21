@@ -1,0 +1,4 @@
+http://127.0.0.1:18480/admin/master/console/#/atelier-velo/client-scopes/87a913a2-a689-427a-ae65-8fdec1c941cc/settings
+onglets : Settings | Mappers | Scope
+boutons : Action | None | Save
+champs : Name * | Description | Type | Display on consent screen | On | Consent screen text | Include in token scope | Off | Include in OpenID Provider Metadata | Display Order

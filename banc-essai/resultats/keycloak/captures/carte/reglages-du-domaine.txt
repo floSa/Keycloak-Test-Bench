@@ -1,0 +1,4 @@
+http://127.0.0.1:18480/admin/master/console/#/atelier-velo/realm-settings/general
+onglets : General | Login | Email | Themes | Keys | Events | Localization | Security defenses | Sessions | Tokens | Client policies | User profile | User registration
+boutons : Action | External requests | Add ACR to LoA Mapping | Disabled | Choose... | Save | Revert
+champs : Enabled | Realm name * | Display name | HTML Display name | Frontend URL | Require SSL | ACR to LoA Mapping | User-managed access | Off | Organizations | Admin Permissions | SCIM API | Unmanaged Attributes | Signature algorithm SAML IdP metadata | Allowed protocol mapper types for client administrators | Endpoints

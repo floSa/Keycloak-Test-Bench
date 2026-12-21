@@ -1,0 +1,4 @@
+http://127.0.0.1:18480/admin/master/console/#/atelier-velo/roles/615e83d8-98e6-4f84-a803-f5c984864c43/details
+onglets : Details | Associated roles | Attributes | Users in role | Admin events
+boutons : Action | Save
+champs : Role name | Description

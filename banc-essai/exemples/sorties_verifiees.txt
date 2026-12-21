@@ -1,0 +1,11 @@
+# 03_api_ouverte.py, sans jeton
+{"reponse":"pneu : 12 en stock"}  (HTTP 200)
+# 04_api_protegee.py, sans jeton
+{"detail":"Not authenticated"}  (HTTP 401)
+# 04_api_protegee.py, jeton inventé
+{"detail":"jeton refusé : Not enough segments"}  (HTTP 401)
+# 06_programme.py
+jeton obtenu, valable 300 secondes
+200 {'reponse': 'pneu : 12 en stock', 'pour': 'service-account-rapport-nocturne'}
+200 {'reponse': 'chaîne : 3 en stock', 'pour': 'service-account-rapport-nocturne'}
+200 {'reponse': 'selle : 0 en stock', 'pour': 'service-account-rapport-nocturne'}
