@@ -7,6 +7,7 @@
 | `quay.io/keycloak/keycloak` | 26.8.4 | `d6fa62cdbf02…` | Apache 2.0 |
 | `postgres` | 18.7-alpine3.25 | `8b91ad9fee48…` | PostgreSQL |
 | `quay.io/keycloak/keycloak`, essai de mise à jour seulement | 26.7.5 | `37dbaf6f0722…` | Apache 2.0 |
+| `caddy`, essai HTTPS seulement | 2.11.9-alpine | `003a97808e78…` | Apache 2.0 |
 
 Keycloak ne fournit pas de fichier Compose de production : `service/compose.yml` est écrit d'après ses guides.
 

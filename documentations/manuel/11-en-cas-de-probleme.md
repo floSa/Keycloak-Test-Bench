@@ -29,7 +29,7 @@ Pour voir ce que contiendrait le jeton d'une personne, sans rien installer : con
 
 | Réponse | Cause probable | Remède |
 |---|---|---|
-| 401, « Audience doesn't match » | aucun destinataire écrit par Keycloak | chapitre 05, « Écrire le destinataire dans le jeton » |
+| 401, « Audience doesn't match » ou « missing the "aud" claim » | aucun destinataire écrit par Keycloak ; ou personne sans le rôle, si la portée est réservée à un rôle (chapitre 08, erreur 8) | chapitre 05, « Écrire le destinataire dans le jeton » ; ou « Users », onglet « Role mapping » |
 | 401, « Signature has expired » | jeton de plus de 5 minutes | se reconnecter ; un programme demande un nouveau jeton |
 | 401, « Invalid issuer » | l'adresse de Keycloak diffère entre le jeton et l'API | la même adresse partout, à la lettre près |
 | 401 toujours, après un réglage dans Keycloak | l'ancien jeton est encore utilisé | se déconnecter puis se reconnecter |
@@ -43,13 +43,13 @@ Pour voir ce que contiendrait le jeton d'une personne, sans rien installer : con
 |---|---|---|
 | 403, « insufficient_scope », alors que la portée existe | « Include in token scope » est coupé | fiche de la portée, onglet « Settings » |
 | « A new access token was rejected or has already expired » | la personne n'a pas le rôle, donc pas la portée, donc pas le destinataire | chapitre 07, « La preuve » |
-| le navigateur ne s'ouvre pas | pas de navigateur relié au terminal | copier l'adresse affichée par le programme |
+| le navigateur ne s'ouvre pas | normal avec `BROWSER=true` ; sinon, pas de navigateur relié au terminal | copier l'adresse affichée par le programme |
 
 ## Service
 
 | Signe | Cause probable | Remède |
 |---|---|---|
-| port 18501, 18502 ou 18503 déjà utilisé | un exemple précédent tourne encore | l'arrêter avec Ctrl+C dans son terminal |
+| port 18501, 18502, 18503 ou 18504 déjà utilisé | un exemple précédent tourne encore | l'arrêter avec Ctrl+C dans son terminal |
 | le conteneur s'arrête aussitôt : « Key material not provided to setup HTTPS » | mode `start` sans certificat et sans `KC_HTTP_ENABLED` | comparer avec `service/compose.yml` |
 | un élément manque dans une liste de la console | dix lignes par page | utiliser la recherche |
 | la console affiche l'ancien domaine | adresse changée à la main | recharger la page |

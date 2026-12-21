@@ -51,6 +51,6 @@ Ce manuel apprend à installer Keycloak 26.8.4 et à protéger avec lui une appl
 
 | Point | Raison | Où c'est suivi |
 |---|---|---|
-| HTTPS et serveur placé devant Keycloak | demande une autre machine et un nom de domaine | [A6](annexes/A6-rapport-d-essais.md#non-testé) |
+| Certificat public et vrai nom de domaine | HTTPS essayé avec Caddy, sur `localhost` seulement | [A6](annexes/A6-rapport-d-essais.md#non-testé) |
 | Double vérification, annuaire, connexion par un autre fournisseur | hors du besoin décrit, ou compte en ligne nécessaire | A6 |
 | Fonctions MCP expérimentales de Keycloak | essayées ; à revoir quand elles seront stables | [A5](annexes/A5-fonctionnement-interne.md#autorisation-mcp-point-par-point) |

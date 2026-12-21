@@ -17,8 +17,8 @@
 
 | Situation | Mémoire | Processeur | Statut |
 |---|---|---|---|
-| essai sur un ordinateur, quelques comptes | 2 Go pour Keycloak, 512 Mo pour PostgreSQL | 2 cœurs | [Vérifié] |
-| petite équipe | 2 Go au moins | 2 cœurs | [Source] |
+| essai sur un ordinateur, quelques comptes | 2 Go pour Keycloak, 512 Mo pour PostgreSQL | non limité dans l'essai (12 fils d'exécution) | [Vérifié] |
+| petite équipe | 2 Go au moins | 2 cœurs | mémoire [Source], processeur [Estimation] |
 | haute disponibilité | deux instances ou plus, base répliquée | selon les connexions | [À tester] |
 
 Aucune carte graphique n'est utile. Le disque compte peu : la sauvegarde de l'essai pèse 92 Ko. [Vérifié] Les événements gardés sans limite font grossir la base. [Estimation]

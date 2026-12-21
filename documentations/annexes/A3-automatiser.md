@@ -52,6 +52,8 @@ Deux pièges rencontrés [Vérifié] :
 | `banc-essai/keycloak/essai_erreurs.py` | les erreurs du chapitre 08 |
 | `banc-essai/keycloak/essai_exploitation.sh` | installation neuve, sauvegarde, restauration, mise à jour |
 | `banc-essai/keycloak/essai_complements.py` | secret régénéré, arrêt de Keycloak, compte de secours, rôles limités |
+| `banc-essai/keycloak/essai_arret.py` | durée pendant laquelle l'API tient sans Keycloak |
+| `banc-essai/keycloak/essai_https.py` | HTTPS derrière Caddy, console fermée au public |
 | `banc-essai/keycloak/banc.py` | mesures |
 | `banc-essai/keycloak/captures/manuel.py` | parcours à la souris et captures |
 

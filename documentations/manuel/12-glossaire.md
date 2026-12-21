@@ -31,6 +31,7 @@
 | OpenID Connect | OAuth 2.0, avec l'identité de la personne en plus | 01 |
 | PKCE | code fabriqué à chaque connexion ; il protège un client sans secret | 07 |
 | Portée (« scope ») | ce qu'une application demande le droit de faire | 05 |
+| Proxy inverse | serveur placé devant une application ; il reçoit les visiteurs, chiffre et filtre | 09 |
 | Rôle | droit donné à une personne ou à un programme | 01 |
 | SAML | règle de connexion plus ancienne qu'OpenID Connect, encore demandée par des logiciels d'entreprise | 10 |
 | Session | période pendant laquelle Keycloak se souvient d'une personne | 09 |

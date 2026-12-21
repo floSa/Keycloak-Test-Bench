@@ -40,10 +40,10 @@ Tarifs, mémoire et fonctions de ces outils viennent de leurs éditeurs ; ils n'
 |---|---|---|
 | un domaine pour toute l'application, `master` réservé à l'administration | un droit d'administration ne se mélange pas aux comptes des utilisateurs | deux endroits à régler |
 | contrôle du rôle dans l'API, pas dans la page | la page peut être contournée, pas l'API | un appel réseau de plus |
-| jeton vérifié sur place, sans question à Keycloak | 0,7 ms au lieu de 7 ms ; l'API déjà en marche supporte un arrêt court de Keycloak | un compte désactivé garde l'accès jusqu'à 5 minutes |
-| un destinataire par API et par serveur d'outils | un jeton volé ne sert qu'à un endroit | une portée à créer à chaque fois |
+| jeton vérifié sur place, sans question à Keycloak | 0,7 ms au lieu de 7 ms ; l'API supporte un arrêt très court de Keycloak, 5 minutes au plus | un compte désactivé garde l'accès jusqu'à 5 minutes |
+| un destinataire par API et par serveur d'outils | un jeton volé dans une application ne sert pas dans les autres ; il ouvre quand même le compte Keycloak de la personne | une portée à créer à chaque fois |
 | rôles du domaine, pas rôles par application | un seul endroit à lire, moins d'erreurs | moins de finesse si les applications se multiplient |
-| une portée par action dangereuse, en plus du rôle | un agent peut n'avoir que la lecture, même si la personne peut écrire | deux réglages à tenir |
+| une portée par action dangereuse, en plus du rôle | le client d'un agent peut n'avoir que la lecture, même si la personne peut écrire ; à régler client par client | deux réglages à tenir |
 | PostgreSQL et mode production dès le premier jour | pas de passage délicat plus tard | un conteneur de plus |
 
 ## Où placer le contrôle dans une application à agents
@@ -55,7 +55,7 @@ personne ──> page ──> API de l'agent ──> agent ──> serveur d'out
 
 1. **La page** : connexion, confort d'utilisation. Ce n'est pas une protection suffisante.
 2. **L'API** : identité et rôle. C'est la porte principale.
-3. **Le serveur d'outils** : droit sur chaque action. C'est la dernière porte, celle qui tient si l'agent est trompé par un texte piégé.
+3. **Le serveur d'outils** : droit sur chaque action. C'est la dernière porte. Si l'agent est trompé par un texte piégé, elle limite les dégâts aux droits accordés, sans les empêcher : une action grave demande en plus une confirmation humaine.
 
 Le modèle n'est jamais une porte. Lui écrire « ne modifie pas le stock » est une consigne, pas une interdiction : seul le refus du serveur d'outils en est une.
 
@@ -72,7 +72,7 @@ Une règle de la spécification MCP mérite d'être connue : un serveur d'outils
 | réglages dans la console, par API | une portée, son destinataire, son rôle |
 | entretien | lire les notes de version, mettre à jour, tester une restauration |
 
-Le coût réel est l'entretien. Keycloak a publié 13 avis de sécurité de gravité haute en 24 mois (relevé de l'annexe A1). Installer sans suivre les mises à jour serait pire que ne rien installer.
+Le coût réel est l'entretien. Keycloak a publié 14 avis de sécurité de gravité haute et 1 critique en 24 mois (relevé de l'annexe A1). Les outils plus petits en publient aussi : 5 critiques pour oauth2-proxy sur la même période. Installer sans suivre les mises à jour serait pire que ne rien installer.
 
 ## La décision en une phrase
 

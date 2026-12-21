@@ -19,6 +19,7 @@ Docker lance des programmes tout préparés, appelés **conteneurs**. L'installa
 
 Il faut :
 
+- le dossier `Keycloak-Test-Bench` copié sur la machine ;
 - Docker, avec sa commande `docker compose` ;
 - [uv](https://docs.astral.sh/uv/), qui lance les programmes Python des chapitres suivants ;
 - `curl` et `openssl`, présents sur la plupart des systèmes Linux ;
@@ -34,7 +35,7 @@ Le script fabrique les mots de passe, démarre les deux conteneurs et attend la 
 service/installer.sh
 ```
 
-*Résultat* : après 40 à 45 secondes, hors téléchargement, les dernières lignes sont :
+*Résultat* : en moins d'une minute, hors téléchargement, les dernières lignes sont :
 
 ```text
 Keycloak répond : http://127.0.0.1:18480

@@ -53,12 +53,12 @@ Les autres essais sont décrits dans [banc-essai](banc-essai/README.md).
 
 | Mesure | Valeur |
 |---|---|
-| Vérifications conformes | 60 sur 60, en cinq essais |
+| Vérifications conformes | 78 sur 78, en sept essais |
 | Temps ajouté par demande, jeton vérifié par l'API | 0,7 ms |
 | Temps ajouté par demande, question posée à Keycloak | 7 ms |
-| Mémoire de Keycloak | 0,5 à 1,3 Go |
-| Mise à jour 26.7.5 vers 26.8.4 | 28 secondes, sans perte |
-| Restauration sur une machine vide | 28 secondes |
+| Mémoire de Keycloak | 0,5 Go au repos, 0,9 Go après une charge |
+| Mise à jour 26.7.5 vers 26.8.4 | 29 secondes ; comptes, secrets et clés conservés |
+| Restauration sur une machine vide | 30 secondes |
 | Autorisation MCP du 28 juillet 2026 | suffisante pour des clients déclarés ; deux points encore expérimentaux |
 
 Détail : [annexe A1](documentations/annexes/A1-evaluation.md). Décider : [choix d'architecture](documentations/manuel/10-choix-d-architecture.md). Bilan : [rapport](documentations/rapport.md). Versions et licences : [fiche technique](documentations/fiche-technique.md).

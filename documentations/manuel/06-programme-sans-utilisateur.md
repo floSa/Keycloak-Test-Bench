@@ -102,7 +102,7 @@ Cocher `utilisateur-assistant`, puis cliquer sur « Assign ».
 | 1 | « utilisateur-assistant » | rôle exigé par l'API |
 | 2 | « Assign » | attribue le rôle |
 
-*Résultat* : le programme a le même droit que Camille, et rien d'autre.
+*Résultat* : le programme a, sur l'API, le même droit que Camille.
 
 **Étape 3. Relancer le programme**
 *Où* : second terminal.  

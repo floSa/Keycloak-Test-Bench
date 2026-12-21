@@ -30,4 +30,9 @@ Une entrée par étape, la plus récente en bas. Sert à reprendre après une in
 
 - Fait : 28 remarques d'un lecteur neuf traitées ; parcours complet rejoué à la souris sur une installation neuve, dans un clone.
 - Trouvé en rejouant : commande du chapitre 07 qui échouait (en-têtes MCP absents), réglage « Full scope allowed » à couper (erreur 8 du chapitre 08).
-- Suite possible : HTTPS avec un serveur devant Keycloak, double vérification, autre fournisseur.
+
+### 24 décembre 2026 — Contrôle des faits et HTTPS
+
+- Fait : 23 remarques d'un second relecteur traitées ; essai HTTPS derrière Caddy ; durée de survie de l'API pendant un arrêt mesurée.
+- Corrigé : `restaurer.sh` pouvait effacer la base sans copie valable ; une archive plus récente que Keycloak est refusée.
+- Suite possible : double vérification, certificat public, autre fournisseur d'identité, échange de jetons entre services.

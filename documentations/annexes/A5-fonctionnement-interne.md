@@ -55,6 +55,8 @@ sequenceDiagram
 
 Une portée sans rôle exigé est donnée à tout compte qui la demande. Avec un rôle exigé, Keycloak l'omet sans erreur : le jeton est délivré, mais sans la portée ni son destinataire. Noah reçoit alors un jeton destiné à `account` seulement. [Vérifié : [`essai-protection-2026-12-24.txt`](../../banc-essai/resultats/keycloak/essai-protection-2026-12-24.txt)]
 
+Si Keycloak ne répond pas, l'API rend 503, mais le serveur d'outils rend 401 : l'accès reste fermé, le message est moins juste. [Estimation]
+
 ## Autorisation MCP, point par point
 
 Spécification du 28 juillet 2026. [Source : [autorisation](https://modelcontextprotocol.io/specification/latest/basic/authorization)] Essais : [`essai-mcp-2026-12-24.txt`](../../banc-essai/resultats/keycloak/essai-mcp-2026-12-24.txt).
@@ -62,15 +64,16 @@ Spécification du 28 juillet 2026. [Source : [autorisation](https://modelcontext
 | Point | Qui | Exigence | Constat |
 |---|---|---|---|
 | fiche du serveur d'outils (RFC 9728) | serveur d'outils | obligatoire | fournie par le kit Python [Vérifié] |
-| destinataire du jeton contrôlé | serveur d'outils | obligatoire | code de l'exemple, plus `validate_token_resource=True`, coupé par défaut [Vérifié] |
-| 401 et 403 avec `WWW-Authenticate` | serveur d'outils | obligatoire | conforme [Vérifié] |
+| destinataire du jeton contrôlé | serveur d'outils | obligatoire | fait par le code de l'exemple (`audience=`) ; l'option `validate_token_resource` du kit, coupée par défaut, ne le remplace pas [Vérifié] |
+| 401 avec `WWW-Authenticate` | serveur d'outils | obligatoire | conforme [Vérifié] |
+| 403 quand une portée manque | serveur d'outils | conseillé | conforme pour `outils:lire` ; pour `outils:modifier`, l'exemple rend une erreur d'outil [Vérifié] |
 | fiche du serveur d'autorisation (RFC 8414 ou OpenID) | Keycloak | obligatoire | les deux répondent [Vérifié] |
 | PKCE S256 | client et Keycloak | obligatoire | annoncé ; `plain` l'est aussi, d'où « Require PKCE » [Vérifié] |
 | émetteur dans la réponse (RFC 9207) | Keycloak | conseillé | annoncé [Vérifié] |
 | paramètre `resource` (RFC 8707) | client et Keycloak | le client doit l'envoyer | ignoré par Keycloak en réglage normal [Vérifié] ; pris en compte avec `resource-indicators`, expérimental [Vérifié] |
 | client par document (CIMD) | Keycloak | conseillé | absent en réglage normal ; fonctionne avec `cimd`, expérimental, et une règle de domaine [Vérifié] |
 | inscription automatique (RFC 7591) | Keycloak | facultatif, en voie d'abandon | présente ; un inconnu reçoit 403, « Host not trusted » [Vérifié] |
-| HTTPS | Keycloak | obligatoire hors de la machine | [À tester] |
+| HTTPS | Keycloak | obligatoire hors de la machine | connexion et jetons essayés derrière Caddy ; le client MCP ne l'a pas été [Vérifié] |
 
 Avec `resource-indicators`, le jeton ne contient plus que la ressource demandée dans `aud`, sans `account`. Une ressource inconnue donne `invalid_target`. [Vérifié]
 

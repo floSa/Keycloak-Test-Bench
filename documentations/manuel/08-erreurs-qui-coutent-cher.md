@@ -16,7 +16,7 @@ uv run python banc-essai/keycloak/essai_erreurs.py
 
 ## 1. Le destinataire du jeton n'est pas vérifié
 
-C'est la plus grave, car la correction de facilité est tentante : au chapitre 05, supprimer `audience=` suffisait à faire entrer Camille.
+C'est la plus grave, car la correction de facilité est tentante : au chapitre 05, couper le contrôle du destinataire, avec l'option `"verify_aud": False`, suffisait à faire entrer Camille.
 
 L'essai déclare une seconde application, un forum de vélo. Camille s'y connecte. Le forum reçoit un jeton valable, signé par le même Keycloak, puis l'envoie à l'API :
 
@@ -25,7 +25,7 @@ L'essai déclare une seconde application, un forum de vélo. Camille s'y connect
 | chapitre 05, avec `audience="api-assistant"` | refusé 401, « Audience doesn't match » |
 | la même, sans cette vérification | **accepté** |
 
-Sans cette ligne, chaque application du domaine peut agir partout au nom de ses visiteurs. Il suffit que la moins soignée soit piratée.
+Sans ce contrôle, chaque application du domaine peut agir partout au nom de ses visiteurs. Il suffit que la moins soignée soit piratée.
 
 **À faire** : une portée « Audience » par API, et le destinataire exigé dans le code.
 
@@ -136,7 +136,7 @@ L'essai crée dans le forum un rôle qui porte le même nom, `utilisateur-assist
 
 | Lecture dans l'API | Noah |
 |---|---|
-| `jeton["roles"]`, vu dans bien des exemples | refusé, mais Camille aussi : ce champ n'existe pas |
+| `jeton["roles"]`, vu dans bien des exemples | refusé, mais Camille aussi : ce champ n'existe pas dans son jeton |
 | tous les rôles rassemblés, sans regarder d'où ils viennent | **accepté**, grâce à un droit donné par le forum |
 | `jeton["realm_access"]["roles"]` | refusé |
 
@@ -151,6 +151,8 @@ Autre surprise : dans un domaine neuf, **rien ne freine les essais**. Cinquante 
 **Étape 1. Activer la protection**
 *Où* : console, domaine `atelier-velo`, menu « Realm settings », onglet « Security defenses », puis « Brute force detection ».  
 Choisir « Lockout temporarily », puis cliquer sur « Save ». À faire dans chaque domaine, **`master` compris**.
+
+Ce réglage a un revers : un inconnu peut bloquer un compte en se trompant exprès. Un blocage temporaire vaut mieux qu'un blocage définitif, et la console d'administration ne doit pas être ouverte au public.
 
 ![protection contre les essais répétés](../img/08-erreurs-qui-coutent-cher/05-essais-repetes.png)
 *Écran : protection contre les essais répétés.*
@@ -176,7 +178,7 @@ Choisir « Lockout temporarily », puis cliquer sur « Save ». À faire dans ch
 | conteneur supprimé puis recréé, sans volume (l'espace où Docker garde les données) | **domaines et comptes disparus** | tout est dans PostgreSQL |
 | aucun certificat HTTPS | démarre sans rien dire | refuse de démarrer tant que le HTTP n'est pas demandé explicitement |
 
-Le mode ne prévient pas non plus d'un danger simple. Ouvert en HTTP sous un nom de réseau, au lieu de `127.0.0.1`, Keycloak a accepté la connexion sans rien signaler ; le mot de passe est parti en clair.
+Le mode ne prévient pas non plus d'un danger simple. Ouvert en HTTP sous un autre nom que `127.0.0.1`, depuis la machine elle-même, Keycloak a accepté la connexion sans rien signaler ; le mot de passe est parti en clair. Au départ, il n'exige HTTPS que pour les visiteurs venus d'une adresse publique : un réseau d'entreprise n'est donc pas couvert.
 
 La documentation de Keycloak dit d'éviter strictement ce mode en production ([guide des conteneurs](https://www.keycloak.org/server/containers)).
 
@@ -184,7 +186,9 @@ La documentation de Keycloak dit d'éviter strictement ce mode en production ([g
 
 ## 8. Chaque application reçoit tous les rôles
 
-Au départ, Keycloak met dans **chaque** jeton **tous** les rôles de la personne. Le jeton de la page Streamlit contient ainsi `gestionnaire-stock`, qui ne sert qu'aux outils MCP. Si ce jeton est volé, le voleur a tous les droits de Camille.
+Au départ, Keycloak met dans **chaque** jeton **tous** les rôles de la personne. Le jeton de la page Streamlit contient ainsi `gestionnaire-stock`, qui ne sert qu'aux outils MCP. Si une application ne vérifie pas le destinataire (erreur 1), un seul jeton volé y donne tous les droits de Camille.
+
+Même destiné à une API, un jeton ouvre aussi l'API de compte de Keycloak. Le programme `essai_complements.py` a pris un jeton de la page Streamlit et a changé avec lui le nom de famille de Camille. Raison de plus pour des jetons courts, jamais écrits dans un journal.
 
 Le réglage s'appelle « Full scope allowed ». L'éditeur le dit risqué en production, l'a déclaré obsolète et va le supprimer ([guide de mise à jour](https://www.keycloak.org/docs/latest/upgrading/)). Il reste pourtant activé dans chaque nouveau client ; seul un avertissement dans le journal le rappelle.
 
@@ -217,6 +221,10 @@ Cocher `utilisateur-assistant`, puis cliquer sur « Assign ».
 *Résultat* : après reconnexion, le jeton de Camille contient un seul rôle, et l'API répond. Noah reste refusé, mais avec le code 401 au lieu de 403 : sans le rôle, il n'obtient plus la portée, donc plus le destinataire.
 
 **À faire** : ce réglage pour chaque application, avant la mise en service. Il est placé ici et non au chapitre 05 pour n'apprendre qu'une chose à la fois.
+
+Les programmes d'essai du dépôt attendent le réglage de départ. Avant de les relancer : réactiver « Full scope allowed », et retirer le rôle de la portée `api-assistant` (case à cocher, puis « Unassign »).
+
+Arrêter la page et l'API avec Ctrl+C, puis revenir au dossier du dépôt avec `cd ../..`.
 
 ## La liste à relire avant d'ouvrir une application
 

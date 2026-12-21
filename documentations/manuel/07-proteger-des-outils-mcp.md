@@ -87,7 +87,7 @@ http://127.0.0.1:18503/mcp
 | 3 | « Add to access token » | à laisser sur « On » |
 | 4 | « Save » | enregistre |
 
-*Résultat* : les jetons portant cette portée visent ce serveur, et lui seul.
+*Résultat* : les jetons portant cette portée visent ce serveur. `aud` contient aussi `account`, la page personnelle de Keycloak, ajoutée d'office.
 
 **Étape 4. Réserver la portée à un rôle**
 *Où* : fiche de la portée, onglet « Scope », bouton « Assign role », choix « Realm roles ».  
@@ -162,7 +162,7 @@ serveur = MCPServer("outils-atelier", token_verifier=Verificateur(), auth=AuthSe
     scopes_supported=["outils:lire", "outils:modifier"], validate_token_resource=True))
 ```
 
-Le kit MCP s'occupe du refus et de la fiche publique. `validate_token_resource=True` lui fait contrôler le destinataire : **ce contrôle est coupé par défaut** dans la version 2.4.1 du kit.
+Le kit MCP s'occupe du refus et de la fiche publique. Le destinataire est contrôlé par la ligne `audience=ADRESSE` du vérificateur : **le kit ne le fait pas à sa place**. Son option `validate_token_resource`, coupée par défaut dans la version 2.4.1, compare seulement ce que le vérificateur lui rend.
 
 L'outil qui modifie contrôle sa propre portée :
 
@@ -244,6 +244,14 @@ Le message est trompeur. Le jeton n'est pas expiré : Keycloak n'a pas donné le
 | Camille, deux portées | lit et modifie |
 
 Arrêter le serveur d'outils avec Ctrl+C.
+
+## Ce que cette protection ne fait pas
+
+Un agent peut être trompé par un texte piégé, glissé dans un document qu'il lit. Le serveur d'outils ne le voit pas : si Camille a donné les deux portées, l'agent trompé peut modifier le stock en son nom. La protection **limite les dégâts aux droits accordés**. D'où trois habitudes :
+
+- ne pas permettre `outils:modifier` au client d'un agent qui ne fait que lire ;
+- faire confirmer par la personne chaque action grave ;
+- donner aux personnes elles-mêmes le moins de rôles possible.
 
 ## Ce que Keycloak ne couvre pas entièrement
 
