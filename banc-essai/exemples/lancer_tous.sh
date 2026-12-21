@@ -14,3 +14,10 @@ echo "# 04_api_protegee.py, sans jeton"; servir 04_api_protegee; demander
 echo "# 04_api_protegee.py, jeton inventé"; demander -H 'Authorization: Bearer faux'
 echo "# 06_programme.py"; uv run -q --env-file .env python 06_programme.py
 arreter
+for f in 07_outils_ouverts 08_outils_proteges; do
+  echo "# $f.py, liste des outils sans jeton"
+  uv run -q python $f.py >/dev/null 2>&1 & P=$!
+  for _ in $(seq 50); do curl -s -o /dev/null http://127.0.0.1:18503/ && break; sleep 0.2; done
+  ./10_demander_outils.sh | tr -d '\r' | grep -v '^date:' | cut -c1-400; echo
+  arreter
+done

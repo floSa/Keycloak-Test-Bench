@@ -9,3 +9,20 @@ jeton obtenu, valable 300 secondes
 200 {'reponse': 'pneu : 12 en stock', 'pour': 'service-account-rapport-nocturne'}
 200 {'reponse': 'chaîne : 3 en stock', 'pour': 'service-account-rapport-nocturne'}
 200 {'reponse': 'selle : 0 en stock', 'pour': 'service-account-rapport-nocturne'}
+# 07_outils_ouverts.py, liste des outils sans jeton
+HTTP/1.1 200 OK
+server: uvicorn
+content-length: 823
+content-type: application/json
+
+{"jsonrpc":"2.0","id":1,"result":{"cacheScope":"private","resultType":"complete","tools":[{"description":"Donne la quantit\u00e9 en stock d'une pi\u00e8ce : pneu, cha\u00eene ou selle.","inputSchema":{"type":"object","properties":{"piece":{"type":"string"}},"required":["piece"]},"name":"lire_stock","outputSchema":{"properties":{"result":{"type":"string"}},"required":["result"],"type":"object"}},{"
+
+# 08_outils_proteges.py, liste des outils sans jeton
+HTTP/1.1 401 Unauthorized
+server: uvicorn
+content-type: application/json
+content-length: 74
+www-authenticate: Bearer resource_metadata="http://127.0.0.1:18503/.well-known/oauth-protected-resource/mcp", scope="outils:lire outils:modifier"
+
+{"error": "invalid_token", "error_description": "Authentication required"}
+
