@@ -1,6 +1,11 @@
 """Outils communs aux scénarios de captures de Keycloak (voir banc-essai/communs/session_playwright.py)."""
+import os
 import re
+import socket
+import subprocess
 import sys
+import time
+from contextlib import contextmanager
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parents[3]
@@ -11,6 +16,33 @@ COMPTES = lire_env(RACINE / "donnees/keycloak/comptes.env")
 PROVISOIRE = lire_env(RACINE / "donnees/keycloak/.env")["KC_BOOTSTRAP_ADMIN_PASSWORD"]
 DOMAINE = "atelier-velo"
 assert URL == "http://127.0.0.1:18480", f"mauvaise instance visée : {URL}"
+
+
+EXEMPLES = RACINE / "banc-essai/exemples"
+STREAMLIT = ["streamlit", "run", "--server.address=127.0.0.1", "--server.port=18501", "--server.headless=true",
+             "--browser.gatherUsageStats=false"]
+API = ["uvicorn", "--host=127.0.0.1", "--port=18502"]
+
+
+@contextmanager
+def programme(commande, port, env=None):
+    """Lance un exemple du manuel, attend son port, puis l'arrête."""
+    journal = open(RACINE / f"donnees/exemple-{port}.log", "w")
+    p = subprocess.Popen(["uv", "run", "--no-sync", *commande], cwd=EXEMPLES, stdout=journal, stderr=journal,
+                         env={**os.environ, **(env or {})}, start_new_session=True)
+    try:
+        for _ in range(100):
+            with socket.socket() as s:
+                if s.connect_ex(("127.0.0.1", port)) == 0:
+                    break
+            time.sleep(0.2)
+        else:
+            raise TimeoutError(f"{commande} ne répond pas sur {port} : voir {journal.name}")
+        time.sleep(1)
+        yield p
+    finally:
+        os.killpg(p.pid, 15)
+        p.wait(10)
 
 
 def motif(t):
@@ -46,7 +78,11 @@ class Keycloak(Session):
 
     def console(self, chemin, realm=DOMAINE, attendre=None):
         """Page de la console : /admin/master/console/#/<domaine>/<chemin>."""
-        self.aller(f"/admin/master/console/#/{realm}/{chemin}", attendre)
+        self.pg.goto(URL + f"/admin/master/console/#/{realm}/{chemin}")
+        self.pg.reload()  # sans rechargement, la console garde le domaine précédent
+        if attendre is not None:
+            attendre.wait_for()
+        self.pg.wait_for_timeout(1500)
 
     def bouton(self, nom, exact=True):
         return self.pg.get_by_role("button", name=nom, exact=exact)

@@ -1,0 +1,73 @@
+Lucie Gérante
+atelier-velo 
+Current realm
+Manage realms
+Manage
+Clients
+Client scopes
+Realm roles
+Users
+Groups
+Sessions
+Events
+Configure
+Realm settings
+Authentication
+Identity providers
+User federation
+Workflows
+Clients
+
+Clients are applications and services that can request authentication of a user.Learn more 
+
+Clients list
+Initial access token
+Client registration
+Create client
+Import client
+ Refresh
+1 - 6
+Client ID	Name	Type	Description	Home URL
+
+account
+	
+Account
+	OpenID Connect	
+—
+	http://127.0.0.1:18480/realms/atelier-velo/account/ 	
+
+account-console
+	
+Account Console
+	OpenID Connect	
+—
+	http://127.0.0.1:18480/realms/atelier-velo/account/ 	
+
+admin-cli
+	
+Admin CLI
+	OpenID Connect	
+—
+	—	
+
+broker
+	
+Broker
+	OpenID Connect	
+—
+	—	
+
+realm-management
+	
+Realm Management
+	OpenID Connect	
+—
+	—	
+
+security-admin-console
+	
+Security Admin Console
+	OpenID Connect	
+—
+	http://127.0.0.1:18480/admin/atelier-velo/console/ 	
+1 - 6

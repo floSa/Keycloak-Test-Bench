@@ -1,0 +1,38 @@
+Lucie Gérante
+atelier-velo 
+Current realm
+Manage realms
+Manage
+Clients
+Client scopes
+Realm roles
+Users
+Groups
+Sessions
+Events
+Configure
+Realm settings
+Authentication
+Identity providers
+User federation
+Workflows
+Clients
+Create client
+Create client
+
+Clients are applications and services that can request authentication of a user.
+
+General settings
+Capability config
+Login settings
+Root URL 
+Home URL 
+Valid redirect URIs 
+ Add valid redirect URIs
+Valid post logout redirect URIs 
+ Add valid post logout redirect URIs
+Web origins 
+ Add web origins
+Back
+Save
+Cancel

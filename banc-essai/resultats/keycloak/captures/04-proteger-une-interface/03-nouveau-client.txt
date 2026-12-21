@@ -1,0 +1,35 @@
+Lucie Gérante
+atelier-velo 
+Current realm
+Manage realms
+Manage
+Clients
+Client scopes
+Realm roles
+Users
+Groups
+Sessions
+Events
+Configure
+Realm settings
+Authentication
+Identity providers
+User federation
+Workflows
+Clients
+Create client
+Create client
+
+Clients are applications and services that can request authentication of a user.
+
+General settings
+Client type 
+OpenID Connect
+Client ID * 
+Name 
+Description 
+Always display in UI 
+Off
+Back
+Next
+Cancel

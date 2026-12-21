@@ -1,0 +1,90 @@
+Lucie Gérante
+atelier-velo 
+Current realm
+Manage realms
+Manage
+Clients
+Client scopes
+Realm roles
+Users
+Groups
+Sessions
+Events
+Configure
+Realm settings
+Authentication
+Identity providers
+User federation
+Workflows
+Client scopes
+Client scope details
+api-assistant
+openid-connect
+Action
+
+Settings
+Mappers
+Scope
+No mappers
+If you want to add mappers, please click the button below to add some predefined mappers or to configure a new mapper.
+Add predefined mapper
+Configure a new mapper
+
+Client scope created
+
+Configure a new mapper
+
+Choose any of the mappings from this table
+
+Name
+Description
+Admin API Audience
+Adds the Admin REST API audience (the realm Admin API base URL) to the token.
+Allowed Web Origins
+Adds all allowed web origins to the 'allowed-origins' claim in the token
+Audience
+Add specified audience to the audience (aud) field of token
+Audience Resolve
+Adds all client_ids of "allowed" clients to the audience field of the token. Allowed client means the client for which user has at least one client role
+Authentication Context Class Reference (ACR)
+Maps the achieved LoA (Level of Authentication) to the 'acr' claim of the token
+Authentication Method Reference (AMR)
+Add authentication method reference (AMR) to the token.
+Claims parameter Token
+Claims specified by Claims parameter are put into tokens.
+Claims parameter with value ID Token
+Claims specified by Claims parameter with value are put into an ID token.
+Group Membership
+Map user group membership
+Hardcoded claim
+Hardcode a claim into the token.
+Hardcoded Role
+Hardcode a role into the access token.
+Nonce backwards compatible
+Adds the nonce claim to Access, Refresh and ID token
+Organization Group Membership
+Map user Organization group membership
+Organization Membership
+Map user Organization membership
+Pairwise subject identifier
+Calculates a pairwise subject identifier using a salted sha-256 hash and adds it to the 'sub' claim. See OpenID Connect specification for more info about pairwise subject identifiers.
+Role Name Mapper
+Map an assigned role to a new name or position in the token.
+Session State (session_state)
+Add Session State (session_state) claim
+Subject (sub)
+Add Subject (sub) claim
+User Address
+Maps user address attributes (street, locality, region, postal_code, and country) to the OpenID Connect 'address' claim.
+User Attribute
+Map a custom user attribute to a token claim.
+User Client Role
+Map a user client role to a token claim.
+User Property
+Map a built in user property (email, firstName, lastName) to a token claim.
+User Realm Role
+Map a user realm role to a token claim.
+User Session Note
+Map a custom user session note to a token claim.
+User's full name
+Maps the user's first and last name to the OpenID Connect 'name' claim. Format is <first> + ' ' + <last>

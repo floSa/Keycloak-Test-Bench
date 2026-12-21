@@ -1,0 +1,67 @@
+Lucie Gérante
+atelier-velo 
+Current realm
+Manage realms
+Manage
+Clients
+Client scopes
+Realm roles
+Users
+Groups
+Sessions
+Events
+Configure
+Realm settings
+Authentication
+Identity providers
+User federation
+Workflows
+Clients
+Client details
+rapport-nocturne
+OpenID Connect
+Enabled
+Action
+
+Clients are applications and services that can request authentication of a user.
+
+Settings
+Keys
+Credentials
+Roles
+Client scopes
+Service account roles
+Sessions
+Advanced
+Events
+To manage detail and group mappings, click on the username service-account-rapport-nocturne
+Hide inherited roles
+Assign role
+Unassign
+ Refresh
+1 - 1
+	Name	Inherited	Description
+
+	default-roles-atelier-velo	False	Default roles	
+1 - 1
+
+Scope mapping updated
+
+Assign Realm roles to rapport-nocturne
+ Refresh
+1 - 3
+	Name	Description
+
+	offline_access	
+Offline access
+
+
+	uma_authorization	
+Obtain permissions
+
+
+	utilisateur-assistant	
+Peut interroger l'assistant de l'atelier
+1 - 3
+Assign
+Cancel
