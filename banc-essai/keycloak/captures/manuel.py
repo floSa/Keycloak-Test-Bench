@@ -9,7 +9,7 @@ import secrets
 import subprocess
 import sys
 
-from commun_keycloak import (API, COMPTES, EXEMPLES, PROVISOIRE, STREAMLIT, URL, Keycloak, motif,  # noqa: F401
+from commun_keycloak import (API, Admin, COMPTES, EXEMPLES, PROVISOIRE, STREAMLIT, URL, Keycloak, motif,  # noqa: F401
                              programme)
 from playwright.sync_api import sync_playwright
 
@@ -433,14 +433,150 @@ def outils(s):
         client_outils(s, "camille")
 
 
+def duree_jeton(secondes):
+    """Durée des jetons de l'interface, par l'API d'administration ; vide : réglage du domaine (5 minutes)."""
+    a = Admin()
+    c = a.client("interface-atelier")
+    a.put(f"atelier-velo/clients/{c['id']}", json={**c, "attributes": {**c["attributes"], "access.token.lifespan": secondes}})
+
+
+def erreurs(s):
+    s.pg.goto(f"{URL}/realms/atelier-velo/protocol/openid-connect/auth?response_type=code&scope=openid"
+              "&client_id=interface-atelier&redirect_uri=http://localhost:18501/oauth2callback")
+    s.ecran("01-adresse-de-retour", [(s.vu(motif("Invalid parameter: redirect_uri")).first, "message")])
+    with programme([*API, "04_api_protegee:app"], 18502), programme([*STREAMLIT, "05_interface_vers_api.py"], 18501):
+        duree_jeton("3")
+        try:
+            se_connecter(s, "camille")
+            s.pg.wait_for_timeout(4000)
+            demander(s, "Combien de pneus ?")
+            s.ecran("02-jeton-expire", [(s.vu(motif("Connecté : ")).first, "Connecté"),
+                                        (s.vu(motif("API refuse ce jeton")).first, "refus"),
+                                        (s.bouton("Se reconnecter"), "Se reconnecter")])
+        finally:
+            duree_jeton("")
+        s.bouton("Se reconnecter").click()
+        s.pg.wait_for_timeout(3000)
+        demander(s, "Combien de pneus ?")
+        s.vu(motif("en stock")).first.wait_for()
+        print("reconnexion sans mot de passe : réponse obtenue")
+        # compte désactivé pendant que la page est ouverte
+        personne, pages = s.pg, s.ctx
+        s.ctx = s.b.new_context(viewport={"width": 1440, "height": 900}, locale="fr-FR")
+        s.pg = s.ctx.new_page()
+        s.pg.set_default_timeout(15000)
+        s.connexion()
+        s.console("users")
+        s.lien("camille").click()
+        s.pg.wait_for_timeout(1500)
+        interrupteur(s, "user-enabled-switch") if s.id("user-enabled-switch").count() else \
+            s.pg.locator("label", has=s.pg.locator("#camille-switch, [id$=switch]")).first.click()
+        s.pg.wait_for_timeout(500)
+        if s.id("confirm").count():
+            s.id("confirm").click()
+        s.pg.wait_for_timeout(1500)
+        s.ecran("03-desactiver", [(s.vu("Disabled").or_(s.vu("Enabled")).first, "Enabled")])
+        console, consoles = s.pg, s.ctx
+        s.pg, s.ctx = personne, pages
+        try:
+            s.pg.reload()
+            s.vu(motif("Connecté : ")).first.wait_for()
+            demander(s, "Combien de selles ?")
+            s.ecran("04-toujours-connectee", [(s.vu(motif("Connecté : ")).first, "Connecté"),
+                                              (s.vu(motif("en stock")).first, "réponse")])
+        finally:
+            a = Admin()
+            c = a.compte("camille")
+            a.put(f"atelier-velo/users/{c['id']}", json={**c, "enabled": True})
+        s.ctx.close()
+        s.pg, s.ctx = console, consoles
+    essais_repetes(s)
+
+
+def essais_repetes(s):
+    s.chapitre = "08-erreurs-qui-coutent-cher"
+    Admin().put("atelier-velo", json={"bruteForceProtected": False})  # état d'un domaine neuf
+    s.console("realm-settings/security-defenses")
+    s.onglet("Security defenses").click()
+    s.onglet("Brute force detection").click()
+    s.pg.wait_for_timeout(1000)
+    s.vu("Disabled").last.click()
+    s.vu("Lockout temporarily").last.click()
+    s.pg.set_viewport_size({"width": 1440, "height": 1200})  # page plus haute que l'écran : pastilles décalées sinon
+    s.pg.wait_for_timeout(800)
+    s.ecran("05-essais-repetes", [(s.onglet("Security defenses"), "Security defenses"),
+                                  (s.onglet("Brute force detection"), "Brute force detection"),
+                                  (s.vu("Lockout temporarily").first, "Brute Force Mode"),
+                                  (s.bouton("Save").last, "Save")])
+    s.bouton("Save").last.click()
+    s.pg.wait_for_timeout(1500)
+
+
+def http_sur_le_reseau(s):
+    """Keycloak ouvert en HTTP sous un autre nom que 127.0.0.1 : la connexion échoue. Instance jetable."""
+    sys.path.insert(0, str(EXEMPLES.parent / "keycloak"))
+    from instance import instance
+    s.chapitre = "11-en-cas-de-probleme"
+    with instance("start-dev"):
+        s.b.close()
+        s.b = s.p.chromium.launch(args=["--host-resolver-rules=MAP keycloak.atelier.example 127.0.0.1"])
+        s.ctx = s.b.new_context(viewport={"width": 1440, "height": 900}, locale="fr-FR")
+        s.pg = s.ctx.new_page()
+        s.pg.goto("http://keycloak.atelier.example:18481/realms/master/account/")
+        s.pg.wait_for_timeout(5000)
+        if s.pg.locator("#username").count():
+            s.identifier("installateur", PROVISOIRE)
+            s.pg.wait_for_timeout(3000)
+        s.ecran("01-http-sur-le-reseau", [])
+        print(s.pg.url[:90], s.pg.inner_text("body")[:300])
+
+
+def exploiter(s):
+    s.connexion()
+    s.onglet("Server info").click()
+    s.pg.wait_for_timeout(1000)
+    s.ecran("01-version", [(s.onglet("Server info"), "Server info"), (s.vu("26.8.4").first, "Version")])
+    s.console("realm-settings/events")
+    s.onglet("Events").click()
+    s.pg.wait_for_timeout(1000)
+    s.onglet("User events settings").click()
+    s.pg.wait_for_timeout(1000)
+    interrupteur(s, "eventsEnabled")
+    s.pg.wait_for_timeout(500)
+    s.ecran("02-garder-les-evenements", [(s.onglet("User events settings"), "User events settings"),
+                                         (s.pg.locator("label", has=s.id("eventsEnabled")).first, "Save events"),
+                                         (s.bouton("Save").first, "Save")])
+    s.bouton("Save").first.click()
+    s.pg.wait_for_timeout(1500)
+    if s.id("confirm").count():
+        s.id("confirm").click()
+    for mdp in ("mauvais", COMPTES["CAMILLE_MOT_DE_PASSE"]):
+        ctx = s.b.new_context()
+        page = ctx.new_page()
+        page.goto(f"{URL}/realms/atelier-velo/account/")
+        page.locator("#username").fill("camille")
+        page.locator("#password").fill(mdp)
+        page.locator("#kc-login").click()
+        page.wait_for_timeout(2500)
+        ctx.close()
+    s.id("nav-item-events").click()
+    s.pg.wait_for_timeout(2000)
+    s.ecran("03-evenements", [(s.id("nav-item-events"), "Events"), (s.vu(motif("^LOGIN_ERROR$|^Login error$")).first, "Login error")])
+    s.id("nav-item-sessions").click()
+    s.pg.wait_for_timeout(2000)
+    s.ecran("04-sessions", [(s.id("nav-item-sessions"), "Sessions"), (s.vu("camille").first, "camille")])
+
+
 SCENARIOS = {"03-premiers-pas": premiers_pas, "03-domaine": domaine, "04-proteger-une-interface": interface,
              "05-proteger-une-api": api,
-             "06-programme-sans-utilisateur": programme_sans_utilisateur, "07-proteger-des-outils-mcp": outils}
+             "06-programme-sans-utilisateur": programme_sans_utilisateur, "07-proteger-des-outils-mcp": outils, "08-erreurs-qui-coutent-cher": erreurs,
+             "09-exploiter": exploiter, "11-http": http_sur_le_reseau}
 
 if __name__ == "__main__":
     with sync_playwright() as p:
         for nom in sys.argv[1:] or SCENARIOS:
             s = Keycloak(p, nom)
+            s.p = p
             try:
                 SCENARIOS[nom](s)
             except Exception:

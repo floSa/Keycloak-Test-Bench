@@ -1,0 +1,56 @@
+Lucie Gérante
+atelier-velo 
+Current realm
+Manage realms
+Manage
+Clients
+Client scopes
+Realm roles
+Users
+Groups
+Sessions
+Events
+Configure
+Realm settings
+Authentication
+Identity providers
+User federation
+Workflows
+atelier-velo
+Enabled
+Action
+
+Realm settings are settings that control the options for users, applications, roles, and groups in the current realm.Learn more 
+
+General
+Login
+Email
+Themes
+Keys
+Events
+Localization
+Security defenses
+Sessions
+Tokens
+Client policies
+User profile
+User registration
+Headers
+Brute force detection
+Brute Force Mode 
+Lockout temporarily
+Max login failures 
+Maximum Secondary Authentication Failures 
+Strategy to increase wait time 
+Multiple
+Wait increment 
+Minutes
+Max wait 
+Minutes
+Failure reset time 
+Hours
+Quick login check milliseconds 
+Minimum quick login wait 
+Minutes
+Save
+Revert

@@ -10,6 +10,8 @@ from pathlib import Path
 
 RACINE = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(RACINE / "banc-essai/communs"))
+sys.path.insert(0, str(RACINE / "service"))
+from admin import Admin  # noqa: E402,F401
 from session_playwright import URL, Session, lire_env  # noqa: E402
 
 COMPTES = lire_env(RACINE / "donnees/keycloak/comptes.env")

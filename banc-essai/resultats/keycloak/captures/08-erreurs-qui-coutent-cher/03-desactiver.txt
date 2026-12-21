@@ -1,0 +1,49 @@
+Lucie Gérante
+atelier-velo 
+Current realm
+Manage realms
+Manage
+Clients
+Client scopes
+Realm roles
+Users
+Groups
+Sessions
+Events
+Configure
+Realm settings
+Authentication
+Identity providers
+User federation
+Workflows
+Users
+User details
+camille
+Disabled
+Action
+
+Details
+Credentials
+Role mapping
+Groups
+Consents
+Identity provider links
+Sessions
+Events
+Workflows
+ID *
+Created at *
+Required user actions 
+Email verified 
+Off
+General
+Username *
+Email
+First name
+Last name
+Jump to section
+General
+Save
+Revert
+
+The user has been saved

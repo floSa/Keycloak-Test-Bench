@@ -1,0 +1,51 @@
+# essai-erreurs, 2026-12-24 21:55
+
+## 1. Jeton expiré
+tout de suite : ACCEPTÉ
+4 secondes après : refusé 401 (jeton refusé : Signature has expired)
+API qui ne regarde pas la date : ACCEPTÉ
+  conforme : jeton expiré refusé par l'API, accepté par l'API négligente
+
+## 2. Destinataire non vérifié
+jeton obtenu par le forum : azp=forum-velo, aud=account
+API du chapitre 05 : refusé 401 (jeton refusé : Audience doesn't match)
+API qui ne regarde pas le destinataire : ACCEPTÉ
+  conforme : le jeton d'une autre application est refusé, sauf par l'API négligente
+
+## 3. Adresse de retour
+adresse non déclarée : HTTP 400, « Invalid parameter: redirect_uri » affiché : True
+  conforme : adresse inconnue refusée avant même la connexion
+localhost au lieu de 127.0.0.1 : HTTP 400
+  conforme : la comparaison est exacte
+avec « * » comme adresse autorisée, le code part vers : https://pirate.example/vol
+  conforme : le joker envoie le code de Camille à un site étranger
+
+## 4. Rôle lu au mauvais endroit
+jeton de Noah : realm_access=['offline_access', 'uma_authorization', 'default-roles-atelier-velo']
+                resource_access={'forum-velo': {'roles': ['utilisateur-assistant']}, 'account': {'roles': ['manage-account', 'manage-account-links', 'view-profile']}}
+lire jeton['roles'] : [] → même Camille serait refusée
+rassembler tous les rôles : Noah ACCEPTÉ, avec un rôle du forum
+lire realm_access.roles : Noah refusé
+  conforme : seule la lecture au bon endroit refuse Noah
+
+## 5. Compte désactivé, jeton encore valable
+compte désactivé ; API du chapitre 05 : ACCEPTÉ
+question posée à Keycloak (introspection) : actif avant=True, après=False
+  conforme : le jeton reste accepté sur signature seule, plus par introspection
+
+## 6. Compte administrateur facile
+admin/admin trouvé en 4 essais et 1.4 s ; comptes lisibles : ['admin']
+  conforme : le mot de passe d'exemple ouvre tout
+domaine neuf : protection contre les essais répétés = False
+50 mauvais mots de passe en 2.3 s, puis le bon : ouvert ; protection activée : Invalid user credentials
+  conforme : rien ne freine les essais par défaut ; le réglage bloque
+
+## 7. Mode développement
+start-dev, requête avec l'en-tête Host: pirate.example → issuer = http://pirate.example/realms/master
+domaines avant de recréer le conteneur : ['travail', 'master'] ; après : ['master']
+instance du manuel (start, adresse fixée), même requête → issuer = http://127.0.0.1:18480/realms/master
+  conforme : le mode développement laisse le visiteur choisir l'adresse écrite dans les jetons
+  conforme : sans base externe, tout disparaît avec le conteneur
+« start » sans aucun réglage : 
+
+11 vérification(s) conformes sur 11
