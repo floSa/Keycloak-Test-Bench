@@ -1,0 +1,58 @@
+# Keycloak en mode production, avec PostgreSQL. Keycloak ne fournit pas de fichier Compose de production :
+# celui-ci suit https://www.keycloak.org/server/containers et https://www.keycloak.org/server/configuration-production
+# Un seul port publié, sur 127.0.0.1. Les secrets viennent de donnees/keycloak/.env, créé par service/installer.sh.
+name: ${PREFIXE:-banc-kc}-keycloak
+
+services:
+  keycloak:
+    image: ${IMAGE_KEYCLOAK:-quay.io/keycloak/keycloak:26.8.4@sha256:d6fa62cdbf02f731d58ecc23d26dc90d3696a7bd839d6452189ad19b454bb165}
+    container_name: ${PREFIXE:-banc-kc}-keycloak
+    pull_policy: missing
+    restart: unless-stopped
+    command: start
+    ports:
+      - "127.0.0.1:${PORT_KC:-18480}:8080"
+    environment:
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://postgres:5432/keycloak
+      KC_DB_USERNAME: keycloak
+      KC_DB_PASSWORD: ${KC_DB_PASSWORD:?lancer service/installer.sh}
+      # l'adresse exacte vue par les navigateurs ; elle est écrite dans chaque jeton
+      KC_HOSTNAME: http://127.0.0.1:${PORT_KC:-18480}
+      # HTTP sans chiffrement : acceptable ici seulement parce que le port ne sort pas de la machine
+      KC_HTTP_ENABLED: "true"
+      KC_HEALTH_ENABLED: "true"
+      KC_METRICS_ENABLED: "true"
+      # compte provisoire, lu une seule fois, à la création de la base
+      KC_BOOTSTRAP_ADMIN_USERNAME: installateur
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KC_BOOTSTRAP_ADMIN_PASSWORD:?lancer service/installer.sh}
+    depends_on:
+      postgres: { condition: service_healthy }
+    networks: [banc]
+    mem_limit: 2g
+
+  postgres:
+    image: postgres:18.7-alpine3.25@sha256:8b91ad9fee480dd9c050dd82285299bd6922db2a7cf19afb00fdb936ec561ce5
+    container_name: ${PREFIXE:-banc-kc}-postgres
+    pull_policy: missing
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: keycloak
+      POSTGRES_USER: keycloak
+      POSTGRES_PASSWORD: ${KC_DB_PASSWORD}
+    volumes:
+      - donnees:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "keycloak", "-d", "keycloak"]
+      interval: 3s
+      retries: 20
+    networks: [banc]
+    mem_limit: 512m
+
+volumes:
+  donnees:
+    name: ${PREFIXE:-banc-kc}-postgres-donnees
+
+networks:
+  banc:
+    name: ${RESEAU:-banc-kc-local}
