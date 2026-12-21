@@ -1,0 +1,27 @@
+# Journal
+
+Une entrée par étape, la plus récente en bas. Sert à reprendre après une interruption : la dernière entrée dit où en est le travail et quelle est la prochaine étape.
+
+## Décisions en attente
+
+| N° | Décision | Option prudente retenue | Date |
+|---|---|---|---|
+
+## Entrées
+
+### 24 décembre 2026 — Initialisation
+
+- Fait : dépôt créé à partir du squelette (arborescence, outils de `banc-essai/communs/`, `banc.env`).
+- Résultat : `verifier_docs.py` signale les pages encore à écrire.
+- Suite : phase A (diagnostic de la machine), puis phase C (cadrage).
+
+### 24 décembre 2026 — Installation, exemples, essais
+
+- Fait : Keycloak 26.8.4 en mode production avec PostgreSQL ; application d'exemple ouverte puis protégée ; captures des chapitres 03 à 09.
+- Résultat : cinq essais conformes, mesures enregistrées dans `banc-essai/resultats/keycloak/`.
+- Défauts trouvés par les essais et corrigés : sauvegarde saine déclarée illisible, clients créés sans secret.
+
+### 24 décembre 2026 — Rédaction
+
+- Fait : 12 chapitres, 6 annexes, carte de l'interface.
+- Suite : relecture par un lecteur neuf, corrections, arrêt de la pile (volume gardé).
