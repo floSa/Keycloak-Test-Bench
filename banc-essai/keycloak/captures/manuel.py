@@ -360,6 +360,10 @@ def programme_sans_utilisateur(s):
 def limiter_portee(s, portee, role, ecran=None):
     """Client scopes › portée › Scope › Assign role : la portée n'est donnée qu'aux personnes qui ont ce rôle."""
     s.id("nav-item-client-scopes").click()
+    s.pg.wait_for_timeout(1500)
+    recherche = s.pg.get_by_placeholder(motif("Search"))  # la liste n'affiche que dix lignes par page
+    recherche.fill(portee)
+    recherche.press("Enter")
     s.lien(portee).click()
     s.pg.wait_for_timeout(1000)
     s.onglet("Scope").click()

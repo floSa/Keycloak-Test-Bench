@@ -1,0 +1,40 @@
+Lucie Gérante
+atelier-velo 
+Current realm
+Manage realms
+Manage
+Clients
+Client scopes
+Realm roles
+Users
+Groups
+Sessions
+Events
+Configure
+Realm settings
+Authentication
+Identity providers
+User federation
+Workflows
+Client scopes
+Create client scope
+Create client scope
+
+Name * 
+Description 
+Type 
+None
+Protocol 
+OpenID Connect
+Display on consent screen 
+On
+Consent screen text 
+Include in token scope 
+On
+Include in OpenID Provider Metadata 
+On
+Display Order 
+Save
+Cancel
+
+Role created

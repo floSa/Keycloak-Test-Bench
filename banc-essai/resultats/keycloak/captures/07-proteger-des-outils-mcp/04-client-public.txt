@@ -1,0 +1,50 @@
+Lucie Gérante
+atelier-velo 
+Current realm
+Manage realms
+Manage
+Clients
+Client scopes
+Realm roles
+Users
+Groups
+Sessions
+Events
+Configure
+Realm settings
+Authentication
+Identity providers
+User federation
+Workflows
+Clients
+Create client
+Create client
+
+Clients are applications and services that can request authentication of a user.
+
+General settings
+Capability config
+Client authentication 
+Off
+Authorization 
+Off
+Authentication flow
+Standard flow
+Direct access grants
+Implicit flow
+Service account roles
+Standard Token Exchange
+JWT Authorization Grant
+OAuth 2.0 Device Authorization Grant
+OIDC CIBA Grant
+Require PKCE 
+On
+PKCE Method 
+S256
+Require DPoP bound tokens 
+Off
+Back
+Next
+Cancel
+
+Role mapping updated

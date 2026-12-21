@@ -1,0 +1,57 @@
+# essai-protection, 2026-12-24 21:49
+
+## API ouverte
+sans jeton : 200 {'reponse': 'pneu : 12 en stock'}
+  conforme : le premier venu obtient une réponse
+
+## API protégée
+jeton de Camille : {'iss': 'http://127.0.0.1:18480/realms/atelier-velo', 'aud': ['api-assistant', 'account'], 'azp': 'interface-atelier', 'preferred_username': 'camille', 'realm_access': {'roles': ['offline_access', 'utilisateur-assistant', 'gestionnaire-stock', 'uma_authorization', 'default-roles-atelier-velo']}, 'scope': 'openid email profile', 'durée': 300}
+sans jeton : 401 {'detail': 'Not authenticated'}
+  conforme : sans jeton
+texte quelconque : 401 {'detail': 'jeton refusé : Not enough segments'}
+  conforme : texte quelconque
+jeton modifié : 401 {'detail': 'jeton refusé : Signature verification failed'}
+  conforme : jeton modifié
+Noah, sans le rôle : 403 {'detail': 'rôle « utilisateur-assistant » exigé'}
+  conforme : Noah, sans le rôle
+Camille, avec le rôle : 200 {'reponse': 'pneu : 12 en stock', 'pour': 'camille'}
+  conforme : Camille, avec le rôle
+
+## Programme sans utilisateur
+jeton obtenu, valable 300 secondes
+200 {'reponse': 'pneu : 12 en stock', 'pour': 'service-account-rapport-nocturne'}
+200 {'reponse': 'chaîne : 3 en stock', 'pour': 'service-account-rapport-nocturne'}
+200 {'reponse': 'selle : 0 en stock', 'pour': 'service-account-rapport-nocturne'}
+  conforme : le programme obtient ses trois réponses
+mauvais secret : 401 {'error': 'unauthorized_client', 'error_description': 'Invalid client or Invalid client credentials'}
+  conforme : mauvais secret refusé
+
+## Outils MCP ouverts
+liste des outils sans jeton : 200 {"jsonrpc":"2.0","id":1,"result":{"cacheScope":"private","resultType":"complete","tools":[{"description":"Donne la quantit\u00e9 en stock d'une pi\u00e8ce : pne
+  conforme : les outils sont visibles de tous
+
+## Outils MCP protégés
+sans jeton : 401 {"error": "invalid_token", "error_description": "Authentication required"}
+  WWW-Authenticate: Bearer resource_metadata="http://127.0.0.1:18503/.well-known/oauth-protected-resource/mcp", scope="outils:lire outils:modifier"
+  conforme : sans jeton : 401 et adresse de la fiche du serveur
+fiche du serveur : {"resource":"http://127.0.0.1:18503/mcp","authorization_servers":["http://127.0.0.1:18480/realms/atelier-velo"],"scopes_supported":["outils:lire","outils:modifier"],"bearer_methods_supported":["header"]}
+jeton de Camille destiné à l'API : 401 {"error": "invalid_token", "error_description": "Authentication required"}
+  conforme : un jeton destiné à une autre application est refusé
+Noah demande les deux portées ; reçues : openid email profile ; destinataire : account
+  conforme : Keycloak ne donne pas à Noah les portées demandées
+jeton sans la portée outils:lire : 403 {"error": "insufficient_scope", "error_description": "Required scope: outils:lire"}
+  WWW-Authenticate: Bearer error="insufficient_scope", error_description="Required scope: outils:lire", resource_metadata="http://127.0.0.1:18503/.well-known/oauth-protected-resource/mcp", scope="outils:lire outils:modifier"
+  conforme : portée manquante : 403 insufficient_scope
+client de Noah :
+connexion refusée : A new access token was rejected or has already expired
+  conforme : Noah n'atteint aucun outil
+client de Camille, sans le rôle gestionnaire-stock :
+lire_stock → pneu : 12 en stock
+modifier_stock → REFUSÉ : Error executing tool modifier_stock: permission « outils:modifier » exigée
+  conforme : Camille lit mais ne modifie pas
+client de Camille, avec le rôle :
+lire_stock → pneu : 12 en stock
+modifier_stock → pneu : 11 en stock
+  conforme : Camille modifie
+
+16 vérification(s) conformes sur 16

@@ -3,7 +3,7 @@ import asyncio
 
 import httpx2
 from mcp import Client
-from mcp.client.oauth import BrowserAuth, RegisteredClient, ServerSettings
+from mcp.client.oauth import BrowserAuth, OAuthError, RegisteredClient, ServerSettings
 from mcp.client.streamable_http import streamable_http_client
 
 ADRESSE = "http://127.0.0.1:18503/mcp"
@@ -23,4 +23,7 @@ async def main():
                 print(outil, "→ REFUSÉ :" if r.is_error else "→", r.content[0].text)
 
 
-asyncio.run(main())
+try:
+    asyncio.run(main())
+except* OAuthError as groupe:
+    print("connexion refusée :", groupe.exceptions[0])

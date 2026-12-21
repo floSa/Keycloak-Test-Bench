@@ -1,0 +1,44 @@
+Lucie Gérante
+atelier-velo 
+Current realm
+Manage realms
+Manage
+Clients
+Client scopes
+Realm roles
+Users
+Groups
+Sessions
+Events
+Configure
+Realm settings
+Authentication
+Identity providers
+User federation
+Workflows
+Client scopes
+Client scope details
+Mapper details
+Add mapper
+
+If you want more fine-grain control, you can create protocol mapper on this client
+
+Mapper type
+Name * 
+Included Client Audience 
+Select client
+Included Custom Audience 
+Add to ID token 
+Off
+Add to access token 
+On
+Add to lightweight access token 
+Off
+Add to token introspection 
+On
+Save
+Cancel
+
+Client scope created
+
+Role created

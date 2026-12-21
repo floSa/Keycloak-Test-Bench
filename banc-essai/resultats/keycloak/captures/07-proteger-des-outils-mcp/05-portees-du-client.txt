@@ -1,0 +1,103 @@
+Lucie Gérante
+atelier-velo 
+Current realm
+Manage realms
+Manage
+Clients
+Client scopes
+Realm roles
+Users
+Groups
+Sessions
+Events
+Configure
+Realm settings
+Authentication
+Identity providers
+User federation
+Workflows
+Clients
+Client details
+client-outils
+OpenID Connect
+Enabled
+Action
+
+Clients are applications and services that can request authentication of a user.
+
+Settings
+Roles
+Client scopes
+Sessions
+Advanced
+Events
+Setup
+Evaluate
+ Name
+Add client scope
+Change type to
+ Refresh
+1 - 10
+	Assigned client scope	Assigned type	Description
+
+	client-outils-dedicated	
+None
+	Dedicated scope and mappers for this client	
+
+	acr	
+Default
+	OpenID Connect scope for add acr (authentication context class reference) to the token	
+
+	address	
+Optional
+	OpenID Connect built-in scope: address	
+
+	basic	
+Default
+	OpenID Connect scope for add all basic claims to the token	
+
+	email	
+Default
+	OpenID Connect built-in scope: email	
+
+	microprofile-jwt	
+Optional
+	Microprofile - JWT built-in scope	
+
+	offline_access	
+Optional
+	OpenID Connect built-in scope: offline_access	
+
+	organization	
+Optional
+	Additional claims about the organization a subject belongs to	
+
+	phone	
+Optional
+	OpenID Connect built-in scope: phone	
+
+	profile	
+Default
+	OpenID Connect built-in scope: profile	
+1 - 10
+
+Client created successfully
+
+Add client scopes to client-outils
+Name
+ Refresh
+1 - 5
+	Name	Protocol	Description
+
+	kc-admin-api	OpenID Connect	Grants access to the Keycloak Admin REST API by adding its required audience to the token
+
+	api-assistant	OpenID Connect	Jeton destiné à l'API de l'assistant
+
+	service_account	OpenID Connect	Specific scope for a client enabled for service accounts
+
+	outils:lire	OpenID Connect	Lire le stock par les outils
+
+	outils:modifier	OpenID Connect	Modifier le stock par les outils
+1 - 5
+Add
+Cancel
