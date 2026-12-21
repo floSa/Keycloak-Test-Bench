@@ -1,0 +1,25 @@
+# essai-complements, 2026-12-24 22:21
+
+## 1. Secret régénéré (client créé pour l'essai)
+ancien secret : 401 ; nouveau : 200
+  conforme : l'ancien secret ne marche plus
+portée non permise au client : 400 {'error': 'invalid_scope', 'error_description': 'Invalid scopes: outils:lire'}
+  conforme : portée non permise : invalid_scope
+
+## 2. API pendant un arrêt de Keycloak
+API déjà en marche : avant (200, {'reponse': 'pneu : 12 en stock', 'pour': 'camille'}), pendant (200, {'reponse': 'pneu : 12 en stock', 'pour': 'camille'})
+API relancée pendant l'arrêt : (503, {'detail': 'Keycloak injoignable'})
+  conforme : une API qui a déjà les clés continue, une API relancée répond 503
+
+## 3. Mot de passe d'administration perdu
+code 0, mot de passe demandé 2 fois
+  Enter password: | Enter password again:
+comptes d'administration : ['gerante', 'secours']
+  conforme : le compte de secours administre Keycloak
+  conforme : une nouvelle valeur de KC_BOOTSTRAP_ADMIN_PASSWORD ne recrée pas installateur
+
+## 4. HTTP sans chiffrement, sous un autre nom que 127.0.0.1 (instance jetable)
+connexion réussie : True ; mot de passe envoyé en clair : True
+  conforme : Keycloak accepte la connexion sans rien signaler, mot de passe lisible sur le réseau
+
+6 vérification(s) conformes sur 6

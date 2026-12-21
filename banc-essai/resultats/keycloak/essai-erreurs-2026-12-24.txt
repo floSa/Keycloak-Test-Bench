@@ -1,4 +1,4 @@
-# essai-erreurs, 2026-12-24 21:55
+# essai-erreurs, 2026-12-24 22:25
 
 ## 1. Jeton expiré
 tout de suite : ACCEPTÉ
@@ -34,18 +34,19 @@ question posée à Keycloak (introspection) : actif avant=True, après=False
   conforme : le jeton reste accepté sur signature seule, plus par introspection
 
 ## 6. Compte administrateur facile
-admin/admin trouvé en 4 essais et 1.4 s ; comptes lisibles : ['admin']
+admin/admin trouvé en 4 essais et 0.8 s ; comptes lisibles : ['admin']
   conforme : le mot de passe d'exemple ouvre tout
 domaine neuf : protection contre les essais répétés = False
-50 mauvais mots de passe en 2.3 s, puis le bon : ouvert ; protection activée : Invalid user credentials
+50 mauvais mots de passe en 2.1 s, puis le bon : ouvert ; protection activée : Invalid user credentials
   conforme : rien ne freine les essais par défaut ; le réglage bloque
 
 ## 7. Mode développement
 start-dev, requête avec l'en-tête Host: pirate.example → issuer = http://pirate.example/realms/master
-domaines avant de recréer le conteneur : ['travail', 'master'] ; après : ['master']
+domaines avant de recréer le conteneur : ['master', 'travail'] ; après : ['master']
 instance du manuel (start, adresse fixée), même requête → issuer = http://127.0.0.1:18480/realms/master
   conforme : le mode développement laisse le visiteur choisir l'adresse écrite dans les jetons
   conforme : sans base externe, tout disparaît avec le conteneur
-« start » sans aucun réglage : 
+« start » sans aucun réglage s'arrête (code 2) : Key material not provided to setup HTTPS. Please configure your keys/certificates, or if HTTPS access is not needed see the `http-enabled` option. If you meant to start the server in development mode, see the `start-dev` command.
+  conforme : le mode production refuse de démarrer sans chiffrement déclaré
 
-11 vérification(s) conformes sur 11
+12 vérification(s) conformes sur 12

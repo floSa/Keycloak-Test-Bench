@@ -1,0 +1,8 @@
+== 2026-12-24T22:27:36+01:00
+-- ports publiés (docker ps, projet banc-kc-keycloak)
+banc-kc-keycloak  8443/tcp, 9000/tcp, 127.0.0.1:18480->8080/tcp  banc-kc-local
+banc-kc-postgres  5432/tcp  banc-kc-local
+-- adresse du poste : 172.28.171.62
+port 18480 : 127.0.0.1 -> HTTP 302 ; 172.28.171.62 -> HTTP 000 (000 = refusé)
+-- publié ailleurs que sur 127.0.0.1 (doit être vide)
+(aucun)
