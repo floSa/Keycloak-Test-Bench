@@ -24,7 +24,7 @@ class Admin(httpx.Client):
         r = httpx.post(f"{url}/realms/master/protocol/openid-connect/token", data={
             "grant_type": "password", "client_id": "admin-cli", "username": nom,
             "password": mot_de_passe or COMPTES["GERANTE_MOT_DE_PASSE"]})
-        if r.status_code == 401:
+        if r.status_code in (400, 401):
             raise SystemExit(f"Keycloak refuse le compte {nom} : {r.json().get('error_description')}")
         r.raise_for_status()
         super().__init__(base_url=f"{url}/admin/realms/", timeout=30,

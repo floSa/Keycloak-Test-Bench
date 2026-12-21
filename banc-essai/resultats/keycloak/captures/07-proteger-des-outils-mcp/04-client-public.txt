@@ -46,5 +46,3 @@ Off
 Back
 Next
 Cancel
-
-Role mapping updated

@@ -1,0 +1,39 @@
+# essai-mcp, 2026-12-24 21:54
+
+## 1. Réglage normal (instance du manuel)
+fiche RFC 8414 : HTTP 200 ; fiche OpenID : HTTP 200
+  issuer : http://127.0.0.1:18480/realms/atelier-velo
+  code_challenge_methods_supported : ['plain', 'S256']
+  authorization_response_iss_parameter_supported : True
+  registration_endpoint : http://127.0.0.1:18480/realms/atelier-velo/clients-registrations/openid-connect
+  client_id_metadata_document_supported : absent
+  conforme : fiche publique du serveur d'autorisation (RFC 8414 et OpenID)
+  conforme : PKCE S256 annoncé
+  conforme : émetteur rendu avec le code (RFC 9207)
+resource=http://127.0.0.1:18503/mcp → aud=['http://127.0.0.1:18503/mcp', 'account']
+resource=http://autre.example/mcp → aud=['http://127.0.0.1:18503/mcp', 'account']
+  conforme : le paramètre resource est ignoré : même destinataire dans les deux cas
+identifiant de client sous forme d'adresse (CIMD) : {'error': 'HTTP 400', 'error_description': ''}
+  conforme : CIMD indisponible sans la fonction expérimentale
+inscription automatique sans compte (RFC 7591) : 403 {"error":"insufficient_scope","error_description":"Policy 'Trusted Hosts' rejected request to client-registration service. Details: Host not trusted."}
+  conforme : inscription automatique fermée aux inconnus
+
+## 2. Fonctions expérimentales resource-indicators et cimd (instance jetable, start-dev)
+fiche RFC 8414 : HTTP 200 ; fiche OpenID : HTTP 200
+  issuer : http://127.0.0.1:18481/realms/atelier-velo
+  code_challenge_methods_supported : ['plain', 'S256']
+  authorization_response_iss_parameter_supported : True
+  registration_endpoint : http://127.0.0.1:18481/realms/atelier-velo/clients-registrations/openid-connect
+  client_id_metadata_document_supported : True
+adresse déjà écrite par la portée outils:lire : aud=http://127.0.0.1:18503/mcp
+  conforme : destinataire réduit à la ressource demandée
+ressource inconnue : invalid_target : The requested resource is invalid, missing, unknown, or malformed.
+  conforme : une ressource inconnue est refusée (invalid_target)
+serveur d'outils déclaré : aud=http://127.0.0.1:18503/mcp
+  conforme : le jeton ne vise que la ressource demandée
+autre ressource : invalid_target
+  conforme : autre ressource refusée
+client connu par son document : {'azp': 'http://127.0.0.1:18505/client.json', 'aud': 'http://127.0.0.1:18503/mcp', 'scope': 'openid email profile'}
+  conforme : connexion d'un client jamais déclaré, par son document
+
+11 vérification(s) conformes sur 11

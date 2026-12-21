@@ -377,7 +377,7 @@ def limiter_portee(s, portee, role, ecran=None):
         s.ecran(ecran, [(s.onglet("Scope"), "Scope"), (s.pg.get_by_role("row").filter(has_text=role), role)])
 
 
-def client_outils(s, nom, ecran=None):
+def client_outils(s, nom):
     """Lance le client MCP, fait la connexion dans un navigateur vierge et rend la sortie du programme."""
     s.nouveau_contexte()
     p = subprocess.Popen(["uv", "run", "--no-sync", "python", "-u", "09_client_outils.py"], cwd=EXEMPLES, text=True,
@@ -391,8 +391,6 @@ def client_outils(s, nom, ecran=None):
     s.pg.locator("#username").wait_for()
     s.identifier(nom, COMPTES[f"{nom.upper()}_MOT_DE_PASSE"])
     s.pg.wait_for_timeout(2500)
-    if ecran:
-        s.ecran(ecran, [])
     suite = p.communicate(timeout=30)[0]
     print(nom, ":", suite[-900:], flush=True)
     return suite
@@ -412,6 +410,7 @@ def outils(s):
 
     def capacites():
         interrupteur(s, "pkce-required")
+        s.pg.set_viewport_size({"width": 1440, "height": 1000})  # page plus haute que l'écran : pastilles décalées sinon
         s.ecran("04-client-public", [(s.pg.locator("label", has=s.id("authentication")).first, "Client authentication"),
                                      (s.vu("Standard flow").first, "Standard flow"),
                                      (s.pg.locator("label", has=s.id("pkce-required")).first, "Require PKCE"),
@@ -421,7 +420,7 @@ def outils(s):
                  lambda: s.id("redirectUris0").fill("http://127.0.0.1:18504/callback"))
     ajouter_portees(s, "client-outils", ["outils:lire", "outils:modifier"], "Optional", "05-portees-du-client")
     with programme(["python", "08_outils_proteges.py"], 18503):
-        client_outils(s, "camille", "06-connexion-terminee")
+        client_outils(s, "camille")
         client_outils(s, "noah")
         # Camille devient gestionnaire du stock
         s.nouveau_contexte()

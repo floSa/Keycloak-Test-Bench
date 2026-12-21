@@ -2,6 +2,7 @@
 
 Usage : uv run python service/configurer.py              crée ce qui manque, puis écrit les secrets des exemples
         uv run python service/configurer.py --verifier   ne crée rien ; code 1 s'il manque quelque chose
+        --sans-secrets : ne pas écrire les fichiers de secrets des exemples (instances d'essai)
 """
 import secrets
 import sys
@@ -10,7 +11,7 @@ from admin import COMPTES, DOMAINE, RACINE, URL, Admin, lire_env
 
 API, OUTILS = "api-assistant", "http://127.0.0.1:18503/mcp"
 ROLES = {"utilisateur-assistant": "Peut interroger l'assistant de l'atelier", "gestionnaire-stock": "Peut modifier le stock"}
-PERSONNES = {"camille": ("Camille", "Martin", ["utilisateur-assistant"]), "noah": ("Noah", "Petit", [])}
+PERSONNES = {"camille": ("Camille", "Martin", ["utilisateur-assistant", "gestionnaire-stock"]), "noah": ("Noah", "Petit", [])}
 # portée : (destinataire écrit dans le jeton, rôle exigé de la personne, visible dans « scope »)
 PORTEES = {API: (API, None, False),
            "outils:lire": (OUTILS, "utilisateur-assistant", True),
@@ -109,7 +110,7 @@ def main():
             service = a.get(f"{d}/clients/{c['id']}/service-account-user").json()
             attribuer(f"{d}/users/{service['id']}/role-mappings/realm", nom, ["utilisateur-assistant"])
 
-    if not VERIFIER:
+    if not VERIFIER and "--sans-secrets" not in sys.argv:
         exemples = RACINE / "banc-essai/exemples"
         texte = (exemples / ".streamlit/secrets.toml.example").read_text()
         for valeur in (secrets.token_hex(32), a.secret("interface-atelier")):

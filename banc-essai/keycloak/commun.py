@@ -12,7 +12,7 @@ import sys
 import time
 from contextlib import contextmanager
 from pathlib import Path
-from urllib.parse import parse_qs, urlencode, urlsplit
+from urllib.parse import parse_qs, urlencode, urljoin, urlsplit
 
 import httpx
 
@@ -41,8 +41,14 @@ def ouvrir_session(adresse, nom, mot_de_passe=None):
         return page
     # cookies marqués « Secure » même en HTTP : un navigateur les accepte pour 127.0.0.1, httpx non ; les renvoyer à la main
     cookies = "; ".join(c.split(";", 1)[0] for c in page.headers.get_list("set-cookie"))
-    return httpx.post(html.unescape(formulaire.group(1)), headers={"Cookie": cookies}, timeout=20,
-                      data={"username": nom, "password": mot_de_passe or COMPTES[f"{nom.upper()}_MOT_DE_PASSE"]})
+    r = httpx.post(html.unescape(formulaire.group(1)), headers={"Cookie": cookies}, timeout=20,
+                   data={"username": nom, "password": mot_de_passe or COMPTES[f"{nom.upper()}_MOT_DE_PASSE"]})
+    if "execution=OAUTH_GRANT" in r.headers.get("location", ""):  # Keycloak demande l'accord de la personne : accepter
+        page = httpx.get(r.headers["location"], headers={"Cookie": cookies})
+        action = html.unescape(re.search(r'action="([^"]+consent[^"]*)"', page.text).group(1))
+        caches = dict(re.findall(r'<input type="hidden" name="([^"]+)" value="([^"]*)"', page.text))
+        r = httpx.post(urljoin(str(page.url), action), headers={"Cookie": cookies}, data={**caches, "accept": "Yes"})
+    return r
 
 
 def jeton(nom, client="interface-atelier", retour="http://127.0.0.1:18501/oauth2callback", scope="openid",
