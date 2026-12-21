@@ -1,4 +1,4 @@
-# essai-mcp, 2026-12-24 21:54
+# essai-mcp, 2026-12-24 22:57
 
 ## 1. Réglage normal (instance du manuel)
 fiche RFC 8414 : HTTP 200 ; fiche OpenID : HTTP 200
@@ -13,8 +13,7 @@ fiche RFC 8414 : HTTP 200 ; fiche OpenID : HTTP 200
 resource=http://127.0.0.1:18503/mcp → aud=['http://127.0.0.1:18503/mcp', 'account']
 resource=http://autre.example/mcp → aud=['http://127.0.0.1:18503/mcp', 'account']
   conforme : le paramètre resource est ignoré : même destinataire dans les deux cas
-identifiant de client sous forme d'adresse (CIMD) : {'error': 'HTTP 400', 'error_description': ''}
-  conforme : CIMD indisponible sans la fonction expérimentale
+  conforme : CIMD non annoncé sans la fonction expérimentale
 inscription automatique sans compte (RFC 7591) : 403 {"error":"insufficient_scope","error_description":"Policy 'Trusted Hosts' rejected request to client-registration service. Details: Host not trusted."}
   conforme : inscription automatique fermée aux inconnus
 
@@ -33,7 +32,7 @@ serveur d'outils déclaré : aud=http://127.0.0.1:18503/mcp
   conforme : le jeton ne vise que la ressource demandée
 autre ressource : invalid_target
   conforme : autre ressource refusée
-client connu par son document : {'azp': 'http://127.0.0.1:18505/client.json', 'aud': 'http://127.0.0.1:18503/mcp', 'scope': 'openid email profile'}
+client connu par son document : {'azp': 'http://127.0.0.1:18505/client.json', 'aud': 'http://127.0.0.1:18503/mcp', 'scope': 'openid profile email'}
   conforme : connexion d'un client jamais déclaré, par son document
 
 11 vérification(s) conformes sur 11

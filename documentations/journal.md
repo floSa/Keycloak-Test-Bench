@@ -36,3 +36,10 @@ Une entrée par étape, la plus récente en bas. Sert à reprendre après une in
 - Fait : 23 remarques d'un second relecteur traitées ; essai HTTPS derrière Caddy ; durée de survie de l'API pendant un arrêt mesurée.
 - Corrigé : `restaurer.sh` pouvait effacer la base sans copie valable ; une archive plus récente que Keycloak est refusée.
 - Suite possible : double vérification, certificat public, autre fournisseur d'identité, échange de jetons entre services.
+
+### 24 décembre 2026 — Clôture
+
+- État : 12 chapitres, 6 annexes, 78 vérifications conformes sur 78, `verifier_docs.py` à 0 point. Pile arrêtée, volume `banc-kc-postgres-donnees` gardé.
+- Manque : double vérification, certificat public et vrai nom de domaine, annuaire LDAP ou autre fournisseur, forte charge, client MCP du commerce, vrai modèle de langage, échange de jetons entre services.
+- À revoir à la prochaine version de Keycloak : fonctions MCP expérimentales, « Full scope allowed ».
+- Première commande pour reprendre : `service/demarrer.sh`, puis `uv run python service/configurer.py --verifier` (attendu : 0 élément manquant).

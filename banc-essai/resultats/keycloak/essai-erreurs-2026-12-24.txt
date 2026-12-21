@@ -1,4 +1,4 @@
-# essai-erreurs, 2026-12-24 22:25
+# essai-erreurs, 2026-12-24 22:58
 
 ## 1. Jeton expiré
 tout de suite : ACCEPTÉ
@@ -23,10 +23,10 @@ avec « * » comme adresse autorisée, le code part vers : https://pirate.exampl
 ## 4. Rôle lu au mauvais endroit
 jeton de Noah : realm_access=['offline_access', 'uma_authorization', 'default-roles-atelier-velo']
                 resource_access={'forum-velo': {'roles': ['utilisateur-assistant']}, 'account': {'roles': ['manage-account', 'manage-account-links', 'view-profile']}}
-lire jeton['roles'] : [] → même Camille serait refusée
+lire jeton['roles'] : [] chez Camille, qui serait refusée
 rassembler tous les rôles : Noah ACCEPTÉ, avec un rôle du forum
 lire realm_access.roles : Noah refusé
-  conforme : seule la lecture au bon endroit refuse Noah
+  conforme : seule la lecture au bon endroit refuse Noah sans refuser Camille
 
 ## 5. Compte désactivé, jeton encore valable
 compte désactivé ; API du chapitre 05 : ACCEPTÉ
@@ -34,10 +34,10 @@ question posée à Keycloak (introspection) : actif avant=True, après=False
   conforme : le jeton reste accepté sur signature seule, plus par introspection
 
 ## 6. Compte administrateur facile
-admin/admin trouvé en 4 essais et 0.8 s ; comptes lisibles : ['admin']
+admin/admin trouvé en 4 essais et 0.6 s ; comptes lisibles : ['admin']
   conforme : le mot de passe d'exemple ouvre tout
 domaine neuf : protection contre les essais répétés = False
-50 mauvais mots de passe en 2.1 s, puis le bon : ouvert ; protection activée : Invalid user credentials
+50 mauvais mots de passe en 1.5 s, puis le bon : ouvert ; protection activée : Invalid user credentials
   conforme : rien ne freine les essais par défaut ; le réglage bloque
 
 ## 7. Mode développement

@@ -1,4 +1,4 @@
-# essai-complements, 2026-12-24 22:42
+# essai-complements, 2026-12-24 23:00
 
 ## 1. Secret régénéré (client créé pour l'essai)
 ancien secret : 401 ; nouveau : 200
@@ -31,4 +31,9 @@ rôle ajouté à la portée : Camille rôles=['utilisateur-assistant'] → (200,
                           Noah rôles=[], aud=None → (401, {'detail': 'jeton refusé : Token is missing the "aud" claim'})
   conforme : Camille entre avec le seul rôle utile ; Noah reste refusé
 
-9 vérification(s) conformes sur 9
+## 6. Jeton volé présenté à l'API de compte de Keycloak
+lecture du profil : HTTP 200, champs ['email', 'emailVerified', 'firstName', 'id', 'lastName', 'userProfileMetadata', 'username']
+modification du nom : HTTP 204, nom en base = Volée
+  conforme : un jeton destiné à l'API de l'atelier ouvre aussi le compte Keycloak de la personne
+
+10 vérification(s) conformes sur 10
