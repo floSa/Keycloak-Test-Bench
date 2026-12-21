@@ -51,7 +51,7 @@ Deux pièges rencontrés [Vérifié] :
 | `banc-essai/keycloak/essai_mcp.py` | 11 vérifications de l'autorisation MCP |
 | `banc-essai/keycloak/essai_erreurs.py` | les erreurs du chapitre 08 |
 | `banc-essai/keycloak/essai_exploitation.sh` | installation neuve, sauvegarde, restauration, mise à jour |
-| `banc-essai/keycloak/essai_complements.py` | secret régénéré, arrêt de Keycloak, compte de secours |
+| `banc-essai/keycloak/essai_complements.py` | secret régénéré, arrêt de Keycloak, compte de secours, rôles limités |
 | `banc-essai/keycloak/banc.py` | mesures |
 | `banc-essai/keycloak/captures/manuel.py` | parcours à la souris et captures |
 

@@ -28,7 +28,7 @@ Chaque geste du manuel dans la console a été fait à la souris par un programm
 | autorisation MCP | 11 sur 11 | [essai-mcp](../../banc-essai/resultats/keycloak/essai-mcp-2026-12-24.txt) |
 | erreurs coûteuses | 12 sur 12 | [essai-erreurs](../../banc-essai/resultats/keycloak/essai-erreurs-2026-12-24.txt) |
 | exploitation, depuis un clone neuf | 12 sur 12 | [essai-exploitation](../../banc-essai/resultats/keycloak/essai-exploitation-2026-12-24.txt) |
-| compléments | 6 sur 6 | [essai-complements](../../banc-essai/resultats/keycloak/essai-complements-2026-12-24.txt) |
+| compléments | 9 sur 9 | [essai-complements](../../banc-essai/resultats/keycloak/essai-complements-2026-12-24.txt) |
 | mesures | | [banc](../../banc-essai/resultats/keycloak/banc-2026-12-24-defaut.json) |
 
 ## Constats inattendus
@@ -40,6 +40,8 @@ Chaque geste du manuel dans la console a été fait à la souris par un programm
 5. Rien ne freine les essais de mots de passe dans un domaine neuf ; une fois activé, le seuil de départ est de 30 échecs.
 6. Une ancienne version démarre sur une base déjà mise à niveau, avec un simple avertissement.
 7. Keycloak accepte une connexion en HTTP sous un nom de réseau, mot de passe en clair, en mode développement.
+8. Par défaut, chaque jeton porte tous les rôles de la personne (« Full scope allowed ») ; l'éditeur a déclaré ce réglage obsolète.
+9. Le parcours du manuel, rejoué sur une installation neuve, s'est arrêté une fois sur une page de console qui ne se chargeait pas (« Failed to fetch dynamically imported module »). Le rejeu suivant est allé au bout. Cause non trouvée ; le lien « Reload » de la page est fait pour ce cas.
 
 ## Défauts trouvés et corrigés
 

@@ -19,7 +19,7 @@ Ce manuel apprend à installer Keycloak 26.8.4 et à protéger avec lui une appl
 | 06 | [Un programme sans utilisateur](manuel/06-programme-sans-utilisateur.md) | donner sa propre identité à un programme |
 | 07 | [Un serveur d'outils MCP](manuel/07-proteger-des-outils-mcp.md) | limiter ce qu'un agent peut faire au nom d'une personne |
 | | **Tenir dans la durée** | |
-| 08 | [Les erreurs qui coûtent cher](manuel/08-erreurs-qui-coutent-cher.md) | reconnaître sept défauts qui ne se voient pas |
+| 08 | [Les erreurs qui coûtent cher](manuel/08-erreurs-qui-coutent-cher.md) | reconnaître huit défauts qui ne se voient pas |
 | 09 | [Exploiter Keycloak](manuel/09-exploiter.md) | surveiller, sauvegarder, restaurer, mettre à jour |
 | 10 | [Choix d'architecture](manuel/10-choix-d-architecture.md) | décider et justifier |
 | 11 | [En cas de problème](manuel/11-en-cas-de-probleme.md) | réparer à partir d'un message |

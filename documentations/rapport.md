@@ -17,7 +17,7 @@ Identifiants : `donnees/IDENTIFIANTS-LOCAUX.txt`, fichier local ignoré par git.
 2. Vérifier le jeton dans l'API ajoute 0,7 ms ; interroger Keycloak à chaque demande en ajoute 7.
 3. Sauvegarde, restauration sur machine vide et mise à jour réussies depuis un clone neuf (12 sur 12).
 4. L'autorisation MCP du 28 juillet 2026 est couverte pour des clients déclarés ; `resource` et CIMD restent expérimentaux.
-5. Les erreurs du chapitre 08 ont toutes été provoquées, puis corrigées (12 sur 12).
+5. Les huit erreurs du chapitre 08 ont été provoquées, puis corrigées.
 
 ## Ce qui n'a pas été testé
 

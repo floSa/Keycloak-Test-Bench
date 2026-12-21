@@ -1,0 +1,35 @@
+Lucie Gérante
+atelier-velo 
+Current realm
+Manage realms
+Manage
+Clients
+Client scopes
+Realm roles
+Users
+Groups
+Sessions
+Events
+Configure
+Realm settings
+Authentication
+Identity providers
+User federation
+Workflows
+Clients
+Client details
+Dedicated scopes
+interface-atelier-dedicated
+
+This is a client scope which includes the dedicated mappers and scope
+
+Mappers
+Scope
+Full scope allowed 
+Off
+No roles for this client scope
+You haven't created any roles for this client scope. Create a role to get started.
+Assign role
+Show inherited roles
+
+Scope mapping updated

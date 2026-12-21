@@ -1,4 +1,4 @@
-# essai-complements, 2026-12-24 22:21
+# essai-complements, 2026-12-24 22:42
 
 ## 1. Secret régénéré (client créé pour l'essai)
 ancien secret : 401 ; nouveau : 200
@@ -22,4 +22,13 @@ comptes d'administration : ['gerante', 'secours']
 connexion réussie : True ; mot de passe envoyé en clair : True
   conforme : Keycloak accepte la connexion sans rien signaler, mot de passe lisible sur le réseau
 
-6 vérification(s) conformes sur 6
+## 5. « Full scope allowed » : tous les rôles de la personne dans chaque jeton
+réglage de départ : fullScopeAllowed=True, rôles de Camille=['offline_access', 'utilisateur-assistant', 'gestionnaire-stock', 'uma_authorization', 'default-roles-atelier-velo']
+  conforme : l'interface reçoit aussi un rôle qui ne la concerne pas
+coupé, rien d'autre : rôles de Camille=[]
+  conforme : coupé, le jeton ne porte plus aucun rôle
+rôle ajouté à la portée : Camille rôles=['utilisateur-assistant'] → (200, {'reponse': 'pneu : 12 en stock', 'pour': 'camille'})
+                          Noah rôles=[], aud=None → (401, {'detail': 'jeton refusé : Token is missing the "aud" claim'})
+  conforme : Camille entre avec le seul rôle utile ; Noah reste refusé
+
+9 vérification(s) conformes sur 9

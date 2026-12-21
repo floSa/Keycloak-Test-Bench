@@ -53,7 +53,7 @@ Les autres essais sont décrits dans [banc-essai](banc-essai/README.md).
 
 | Mesure | Valeur |
 |---|---|
-| Vérifications conformes | 57 sur 57, en cinq essais |
+| Vérifications conformes | 60 sur 60, en cinq essais |
 | Temps ajouté par demande, jeton vérifié par l'API | 0,7 ms |
 | Temps ajouté par demande, question posée à Keycloak | 7 ms |
 | Mémoire de Keycloak | 0,5 à 1,3 Go |

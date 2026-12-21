@@ -25,3 +25,9 @@ Une entrée par étape, la plus récente en bas. Sert à reprendre après une in
 
 - Fait : 12 chapitres, 6 annexes, carte de l'interface.
 - Suite : relecture par un lecteur neuf, corrections, arrêt de la pile (volume gardé).
+
+### 24 décembre 2026 — Relecture et rejeu
+
+- Fait : 28 remarques d'un lecteur neuf traitées ; parcours complet rejoué à la souris sur une installation neuve, dans un clone.
+- Trouvé en rejouant : commande du chapitre 07 qui échouait (en-têtes MCP absents), réglage « Full scope allowed » à couper (erreur 8 du chapitre 08).
+- Suite possible : HTTPS avec un serveur devant Keycloak, double vérification, autre fournisseur.

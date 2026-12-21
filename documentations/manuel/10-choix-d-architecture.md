@@ -69,7 +69,7 @@ Une règle de la spécification MCP mérite d'être connue : un serveur d'outils
 | mémoire | 1 à 2 Go |
 | lignes dans une page Streamlit | 6, et un fichier de réglages |
 | lignes dans une API | environ 25, une fois pour toutes |
-| réglages dans la console, par API | une portée, un destinataire |
+| réglages dans la console, par API | une portée, son destinataire, son rôle |
 | entretien | lire les notes de version, mettre à jour, tester une restauration |
 
 Le coût réel est l'entretien. Keycloak a publié 13 avis de sécurité de gravité haute en 24 mois (relevé de l'annexe A1). Installer sans suivre les mises à jour serait pire que ne rien installer.

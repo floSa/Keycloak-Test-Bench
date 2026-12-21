@@ -531,6 +531,43 @@ def http_sur_le_reseau(s):
         print(s.pg.url[:90], s.pg.inner_text("body")[:300])
 
 
+def roles_du_jeton(s):
+    """« Full scope allowed » coupé pour l'interface, puis rôle utile ajouté à la portée ; réglages remis à la fin."""
+    s.chapitre = "08-erreurs-qui-coutent-cher"
+    a = Admin()
+    interface, portee = a.client("interface-atelier"), a.portee("api-assistant")["id"]
+    s.connexion()
+    try:
+        s.console("clients")
+        s.lien("interface-atelier").click()
+        s.onglet("Settings").wait_for()
+        s.onglet("Client scopes").click()
+        s.pg.wait_for_timeout(1000)
+        s.lien("interface-atelier-dedicated").click()
+        s.pg.wait_for_timeout(1000)
+        s.onglet("Scope").click()
+        s.pg.wait_for_timeout(1000)
+        s.vu("Full scope allowed").first.wait_for()
+        interrupteur = s.pg.locator("main label").filter(has=s.pg.locator("input[type=checkbox]")).first
+        interrupteur.click()
+        s.pg.wait_for_timeout(1500)
+        s.ecran("06-roles-du-jeton", [(s.onglet("Scope"), "Scope"), (interrupteur, "Full scope allowed")])
+        limiter_portee(s, "api-assistant", ROLE, "07-role-de-la-portee")
+        assert not Admin().client("interface-atelier")["fullScopeAllowed"]
+        with programme([*API, "04_api_protegee:app"], 18502), programme([*STREAMLIT, "05_interface_vers_api.py"], 18501):
+            for nom, attendu in (("camille", "12 en stock"), ("noah", "API refuse ce jeton")):
+                s.nouveau_contexte()
+                se_connecter(s, nom)
+                demander(s, "Combien de pneus ?")
+                s.vu(motif(attendu)).first.wait_for()
+                print(nom, ":", attendu)
+    finally:
+        a = Admin()
+        a.put(f"atelier-velo/clients/{interface['id']}", json=interface)
+        a.request("DELETE", f"atelier-velo/client-scopes/{portee}/scope-mappings/realm",
+                  json=[a.get(f"atelier-velo/roles/{ROLE}").json()])
+
+
 def exploiter(s):
     s.connexion()
     s.onglet("Server info").click()
@@ -569,7 +606,7 @@ def exploiter(s):
 
 SCENARIOS = {"03-premiers-pas": premiers_pas, "03-domaine": domaine, "04-proteger-une-interface": interface,
              "05-proteger-une-api": api,
-             "06-programme-sans-utilisateur": programme_sans_utilisateur, "07-proteger-des-outils-mcp": outils, "08-erreurs-qui-coutent-cher": erreurs,
+             "06-programme-sans-utilisateur": programme_sans_utilisateur, "07-proteger-des-outils-mcp": outils, "08-erreurs-qui-coutent-cher": erreurs, "08-roles-du-jeton": roles_du_jeton,
              "09-exploiter": exploiter, "11-http": http_sur_le_reseau}
 
 if __name__ == "__main__":

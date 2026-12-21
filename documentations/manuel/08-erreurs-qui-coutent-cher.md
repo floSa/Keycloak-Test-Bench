@@ -1,6 +1,6 @@
 # 08. Les erreurs qui coûtent cher
 
-> Ce chapitre apprend à reconnaître sept erreurs fréquentes, avec la preuve de ce que chacune laisse passer.
+> Ce chapitre apprend à reconnaître huit erreurs fréquentes, avec la preuve de ce que chacune laisse passer.
 > **Point de départ** : l'application protégée des chapitres 04 à 07.
 > **Durée** : environ 20 minutes. **Avant** : chapitre 07.
 
@@ -8,7 +8,7 @@
 
 Ces erreurs ont un point commun : **tout semble marcher**. Camille entre, la démonstration est réussie. Le défaut ne se voit que du côté de la personne qui ne devrait pas entrer.
 
-Un programme rejoue les sept erreurs et leurs corrections, dans un ordre un peu différent, puis retire ce qu'il a créé. Il dure 2 à 3 minutes et se lance depuis le dossier `Keycloak-Test-Bench` (`cd ../..` depuis les exemples) :
+Un programme rejoue les sept premières erreurs et leurs corrections, dans un ordre un peu différent, puis retire ce qu'il a créé. Il dure 2 à 3 minutes et se lance depuis le dossier `Keycloak-Test-Bench` (`cd ../..` depuis les exemples) :
 
 ```bash
 uv run python banc-essai/keycloak/essai_erreurs.py
@@ -182,6 +182,42 @@ La documentation de Keycloak dit d'éviter strictement ce mode en production ([g
 
 **À faire** : `start` dès le premier jour, comme dans ce dépôt. La différence tient en quelques lignes de `service/compose.yml`.
 
+## 8. Chaque application reçoit tous les rôles
+
+Au départ, Keycloak met dans **chaque** jeton **tous** les rôles de la personne. Le jeton de la page Streamlit contient ainsi `gestionnaire-stock`, qui ne sert qu'aux outils MCP. Si ce jeton est volé, le voleur a tous les droits de Camille.
+
+Le réglage s'appelle « Full scope allowed ». L'éditeur le dit risqué en production, l'a déclaré obsolète et va le supprimer ([guide de mise à jour](https://www.keycloak.org/docs/latest/upgrading/)). Il reste pourtant activé dans chaque nouveau client ; seul un avertissement dans le journal le rappelle.
+
+**Étape 1. Couper le réglage**
+*Où* : console, menu « Clients », `interface-atelier`, onglet « Client scopes », ligne « interface-atelier-dedicated », onglet « Scope ».  
+Couper « Full scope allowed ».
+
+![réglage des rôles d'une application](../img/08-erreurs-qui-coutent-cher/06-roles-du-jeton.png)
+*Écran : réglage des rôles d'une application.*
+
+| N° | Élément | Rôle |
+|---|---|---|
+| 1 | « Scope » | rôles que l'application peut recevoir |
+| 2 | « Full scope allowed » | coupé : l'application ne reçoit que les rôles ajoutés |
+
+*Résultat* : le jeton ne contient plus aucun rôle. L'API refuserait même Camille : il faut l'étape suivante.
+
+**Étape 2. Ajouter le rôle utile à la portée**
+*Où* : menu « Client scopes », `api-assistant`, onglet « Scope », bouton « Assign role », choix « Realm roles ».  
+Cocher `utilisateur-assistant`, puis cliquer sur « Assign ».
+
+![rôle porté par la portée de l'API](../img/08-erreurs-qui-coutent-cher/07-role-de-la-portee.png)
+*Écran : rôle porté par la portée de l'API.*
+
+| N° | Élément | Rôle |
+|---|---|---|
+| 1 | « Scope » | rôles liés à la portée |
+| 2 | « utilisateur-assistant » | seul rôle écrit dans les jetons destinés à l'API |
+
+*Résultat* : après reconnexion, le jeton de Camille contient un seul rôle, et l'API répond. Noah reste refusé, mais avec le code 401 au lieu de 403 : sans le rôle, il n'obtient plus la portée, donc plus le destinataire.
+
+**À faire** : ce réglage pour chaque application, avant la mise en service. Il est placé ici et non au chapitre 05 pour n'apprendre qu'une chose à la fois.
+
 ## La liste à relire avant d'ouvrir une application
 
 1. L'API vérifie signature, émetteur, **destinataire** et date.
@@ -191,6 +227,7 @@ La documentation de Keycloak dit d'éviter strictement ce mode en production ([g
 5. Les jetons durent quelques minutes.
 6. Le compte provisoire est supprimé ; les essais répétés sont freinés, dans `master` aussi.
 7. Keycloak tourne avec `start`, une vraie base et HTTPS.
+8. « Full scope allowed » est coupé : chaque jeton ne porte que les rôles utiles.
 
 ---
 

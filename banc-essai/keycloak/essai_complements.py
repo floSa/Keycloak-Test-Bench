@@ -1,5 +1,5 @@
 """Points avancés par les chapitres 06, 08, 10 et 11 : secret régénéré, portée non permise, HTTP sur un autre nom,
-API pendant un arrêt de Keycloak, compte d'administration perdu.
+API pendant un arrêt de Keycloak, compte d'administration perdu, « Full scope allowed ».
 
 Usage : uv run python banc-essai/keycloak/essai_complements.py   (arrête puis redémarre l'instance du manuel)
 """
@@ -10,7 +10,7 @@ import subprocess
 import time
 
 import httpx
-from commun import API, DOMAINE, OIDC, RACINE, URL, Admin, Journal, jeton, programme, questionner
+from commun import API, DOMAINE, OIDC, RACINE, URL, Admin, Journal, contenu, jeton, programme, questionner
 from instance import PROVISOIRE, attendre, instance
 from playwright.sync_api import sync_playwright
 
@@ -102,4 +102,35 @@ with instance("start-dev"), sync_playwright() as pw:
     j(f"connexion réussie : {ouvert} ; mot de passe envoyé en clair : {clair}")
     j.verifier("Keycloak accepte la connexion sans rien signaler, mot de passe lisible sur le réseau", ouvert and clair)
     nav.close()
+
+j("\n## 5. « Full scope allowed » : tous les rôles de la personne dans chaque jeton")
+a = Admin()
+interface, secret = a.client("interface-atelier"), a.secret("interface-atelier")
+portee, role = a.portee("api-assistant")["id"], a.get(f"{DOMAINE}/roles/utilisateur-assistant").json()
+chemin = f"{DOMAINE}/client-scopes/{portee}/scope-mappings/realm"
+
+
+def lire(nom):
+    t = jeton(nom, secret=secret)["access_token"]
+    return t, contenu(t).get("realm_access", {}).get("roles", []), contenu(t).get("aud")
+
+
+j(f"réglage de départ : fullScopeAllowed={interface['fullScopeAllowed']}, rôles de Camille={lire('camille')[1]}")
+large = "gestionnaire-stock" in lire("camille")[1]
+j.verifier("l'interface reçoit aussi un rôle qui ne la concerne pas", interface["fullScopeAllowed"] and large)
+try:
+    a.put(f"{DOMAINE}/clients/{interface['id']}", json={**interface, "fullScopeAllowed": False})
+    j(f"coupé, rien d'autre : rôles de Camille={lire('camille')[1]}")
+    j.verifier("coupé, le jeton ne porte plus aucun rôle", not lire("camille")[1])
+    a.post(chemin, json=[role])
+    with programme(servir, 18502):
+        camille, noah = lire("camille"), lire("noah")
+        j(f"rôle ajouté à la portée : Camille rôles={camille[1]} → {questionner(camille[0])}")
+        j(f"                          Noah rôles={noah[1]}, aud={noah[2]} → {questionner(noah[0])}")
+        j.verifier("Camille entre avec le seul rôle utile ; Noah reste refusé",
+                   camille[1] == ["utilisateur-assistant"] and questionner(camille[0])[0] == 200 and questionner(noah[0])[0] in (401, 403))
+finally:
+    a = Admin()
+    a.request("DELETE", chemin, json=[role])
+    a.put(f"{DOMAINE}/clients/{interface['id']}", json=interface)
 j.fin()
