@@ -1,0 +1,34 @@
+Lucie Gérante
+Keycloak 
+Current realm
+Manage realms
+Manage
+Clients
+Client scopes
+Realm roles
+Users
+Groups
+Sessions
+Events
+Configure
+Realm settings
+Authentication
+Identity providers
+User federation
+Workflows
+Users
+
+Users are the users in the current realm.Learn more 
+
+User list
+Default search
+Add user
+Delete user
+ Refresh
+1 - 2
+	Username	Email	Last name	First name
+
+	gerante	 gerante@atelier-velo.example	Gérante	Lucie	
+
+	installateur	 —	—	—	
+1 - 2

@@ -1,0 +1,50 @@
+Lucie Gérante
+atelier-velo 
+Current realm
+Manage realms
+Manage
+Clients
+Client scopes
+Realm roles
+Users
+Groups
+Sessions
+Events
+Configure
+Realm settings
+Authentication
+Identity providers
+User federation
+Workflows
+Users
+User details
+camille
+Enabled
+Action
+
+Details
+Credentials
+Role mapping
+Groups
+Consents
+Identity provider links
+Sessions
+Events
+Workflows
+Hide inherited roles
+Assign role
+Unassign
+ Refresh
+1 - 2
+	Name	Inherited	Description
+
+	utilisateur-assistant	False	Peut interroger l'assistant de l'atelier	
+
+	default-roles-atelier-velo	False	Default roles	
+1 - 2
+
+User role mapping successfully updated
+
+The password has been set successfully.
+
+The user has been created

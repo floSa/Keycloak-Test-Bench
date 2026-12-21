@@ -1,0 +1,38 @@
+Lucie Gérante
+atelier-velo 
+Current realm
+Manage realms
+Manage
+Clients
+Client scopes
+Realm roles
+Users
+Groups
+Sessions
+Events
+Configure
+Realm settings
+Authentication
+Identity providers
+User federation
+Workflows
+Users
+Create user
+Create user
+
+Required user actions 
+Email verified 
+Off
+General
+Username *
+Email
+First name
+Last name
+Jump to section
+General
+Groups 
+Join Groups
+Create
+Cancel
+
+Role created

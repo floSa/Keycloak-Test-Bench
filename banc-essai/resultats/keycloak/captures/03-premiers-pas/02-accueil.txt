@@ -1,0 +1,30 @@
+You are logged in as a temporary admin user. To harden security, create a permanent admin account and delete the temporary one.
+You are logged in as a temporary admin user. To harden security, create a permanent admin account and delete the temporary one.
+installateur
+Keycloak 
+Current realm
+Manage realms
+Manage
+Clients
+Client scopes
+Realm roles
+Users
+Groups
+Sessions
+Events
+Configure
+Realm settings
+Authentication
+Identity providers
+User federation
+Workflows
+master realm
+Welcome
+Server info
+Provider info
+Welcome to Keycloak
+Keycloak provides user federation, strong authentication, user management, fine-grained authorization, and more. Add authentication to applications and secure services with minimum effort. No need to deal with storing users or authenticating users.
+Refer to documentation
+View guides
+Join community
+Read blog

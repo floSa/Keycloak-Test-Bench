@@ -1,0 +1,71 @@
+You are logged in as a temporary admin user. To harden security, create a permanent admin account and delete the temporary one.
+You are logged in as a temporary admin user. To harden security, create a permanent admin account and delete the temporary one.
+installateur
+Keycloak 
+Current realm
+Manage realms
+Manage
+Clients
+Client scopes
+Realm roles
+Users
+Groups
+Sessions
+Events
+Configure
+Realm settings
+Authentication
+Identity providers
+User federation
+Workflows
+Users
+User details
+gerante
+Enabled
+Action
+
+Details
+Credentials
+Role mapping
+Groups
+Consents
+Identity provider links
+Sessions
+Events
+Workflows
+Hide inherited roles
+Assign role
+Unassign
+ Refresh
+1 - 1
+	Name	Inherited	Description
+
+	default-roles-master	False	Default roles	
+1 - 1
+
+The password has been set successfully.
+
+The user has been created
+
+Assign Realm roles to gerante
+ Refresh
+1 - 4
+	Name	Description
+
+	admin	
+Admin
+
+
+	create-realm	
+Create realm
+
+
+	offline_access	
+Offline access
+
+
+	uma_authorization	
+Obtain permissions
+1 - 4
+Assign
+Cancel

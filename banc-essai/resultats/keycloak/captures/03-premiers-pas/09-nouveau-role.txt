@@ -1,0 +1,28 @@
+Lucie Gérante
+atelier-velo 
+Current realm
+Manage realms
+Manage
+Clients
+Client scopes
+Realm roles
+Users
+Groups
+Sessions
+Events
+Configure
+Realm settings
+Authentication
+Identity providers
+User federation
+Workflows
+Realm roles
+Create role
+Create role
+
+Role name *
+Description
+Save
+Cancel
+
+Realm created successfully

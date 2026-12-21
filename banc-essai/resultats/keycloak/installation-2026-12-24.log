@@ -1,0 +1,24 @@
+=== installation 2026-12-24T21:38:33+01:00
+ Network banc-kc-local Creating 
+ Volume banc-kc-postgres-donnees Creating 
+ Volume banc-kc-postgres-donnees Creating 
+ Network banc-kc-local Creating 
+ Volume banc-kc-postgres-donnees Created 
+ Volume banc-kc-postgres-donnees Created 
+ Network banc-kc-local Created 
+ Network banc-kc-local Created 
+ Container banc-kc-postgres Creating 
+ Container banc-kc-postgres Created 
+ Container banc-kc-keycloak Creating 
+ Container banc-kc-keycloak Created 
+ Container banc-kc-postgres Starting 
+ Container banc-kc-postgres Started 
+ Container banc-kc-postgres Waiting 
+ Container banc-kc-postgres Healthy 
+ Container banc-kc-keycloak Starting 
+ Container banc-kc-keycloak Started 
+Keycloak répond : http://127.0.0.1:18480
+banc-kc-keycloak 8443/tcp, 9000/tcp, 127.0.0.1:18480->8080/tcp
+banc-kc-postgres 5432/tcp
+durée : 43 s
+Keycloak est prêt : ouvrir http://127.0.0.1:18480/admin/ ; comptes dans donnees/IDENTIFIANTS-LOCAUX.txt

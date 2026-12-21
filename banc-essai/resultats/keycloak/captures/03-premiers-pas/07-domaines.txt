@@ -1,0 +1,29 @@
+Lucie Gérante
+Keycloak 
+Current realm
+Manage realms
+Manage
+Clients
+Client scopes
+Realm roles
+Users
+Groups
+Sessions
+Events
+Configure
+Realm settings
+Authentication
+Identity providers
+User federation
+Workflows
+Manage realms
+
+Create realm
+ Refresh
+1 - 1
+	Name	Display name
+
+	master Current realm	Keycloak	
+1 - 1
+
+The user has been deleted
